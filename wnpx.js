@@ -200,3 +200,58 @@
 
   fitFaces();
 })();
+
+// 画像の外側を押すと閉じる。左右キーで送るのは誌面だけ。
+(() => {
+  const reader = document.querySelector(".px-reader");
+  if (!reader || typeof reader.showModal !== "function") return;
+
+  const pages = Array.from(document.querySelectorAll("[data-px-sample]"));
+  let opener;
+  let current;
+
+  function display(link) {
+    current = pages.indexOf(link);
+    const preview = link.querySelector("img").cloneNode();
+    preview.loading = "eager";
+    reader.replaceChildren(preview);
+    const image = new Image();
+    image.alt = preview.alt;
+    // 閉じた後や別の誌面に移った後は、届いた画像を反映しない。
+    image.onload = () => preview.replaceWith(image);
+    image.src = link.href;
+  }
+
+  document.querySelectorAll("[data-px-image]").forEach((link) => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      display(link);
+      reader.showModal();
+    });
+  });
+
+  reader.addEventListener("click", (event) => {
+    if (event.target === reader) reader.close();
+  });
+
+  reader.addEventListener("keydown", (event) => {
+    if (current < 0 || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const page = pages[current + (event.key === "ArrowLeft" ? -1 : 1)];
+    if (page) display(page);
+  });
+
+  reader.addEventListener("close", () => {
+    if (reader.open) return;
+    reader.replaceChildren();
+    opener.focus({ preventScroll: true });
+    const bounds = opener.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) {
+      opener.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+  });
+})();

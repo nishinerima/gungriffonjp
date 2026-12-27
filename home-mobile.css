@@ -282,10 +282,70 @@
     backdrop-filter: blur(2px);
   }
 
-  .home-page
-    .home-carousel__card--c108
-    .home-carousel__copy {
-    max-width: none;
+  .home-page .home-carousel__card--c108 {
+    display: grid;
+    grid-template-columns: 54fr 43fr;
+    grid-template-rows: 1fr auto;
+    column-gap: 3%;
+    padding: 0 4%;
+    align-items: center;
+  }
+
+  .home-page .home-carousel__card--c108 .home-carousel__copy {
+    display: contents;
+  }
+
+  .home-page .home-carousel__card--c108 .home-carousel__copy time,
+  .home-page .home-carousel__card--c108 .home-carousel__copy strong {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 1;
+  }
+
+  .home-page .home-carousel__card--c108 .home-carousel__copy time {
+    align-self: start;
+    justify-self: start;
+    margin: 1.25rem 0 0;
+  }
+
+  .home-page .home-carousel__card--c108 .home-carousel__copy strong {
+    margin-top: 1.5rem;
+    font-size: clamp(1.55rem, 8.25vw, 3.05rem);
+    line-height: 1.28;
+  }
+
+  .home-page .home-carousel__card--c108 .home-carousel__copy strong span {
+    display: block;
+  }
+
+  .home-page .home-carousel__card--c108 .home-carousel__copy strong span:nth-child(2) {
+    margin: 0.4em 0;
+    font-size: clamp(1rem, 5.2vw, 1.9rem);
+    letter-spacing: -0.04em;
+  }
+
+  .home-page .home-carousel__card--c108 img {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: min(100%, 11rem);
+    height: auto;
+    opacity: 1;
+    filter: none;
+    transform: none;
+    box-shadow: 0 0.35rem 1rem rgb(0 0 0 / 38%);
+  }
+
+  .home-page .home-carousel__card--c108 .home-carousel__copy > span {
+    grid-column: 1 / -1;
+    margin: 0 0 1.2rem;
+    border: 0;
+    padding: 0.7rem 0.4rem;
+    color: #fff;
+    background: rgb(0 0 0 / 66%);
+    text-align: center;
+    font-size: 0.88rem;
   }
 
   .home-page
