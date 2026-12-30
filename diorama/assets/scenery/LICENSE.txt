@@ -1,0 +1,39 @@
+Photographic sources for the diorama scenery
+============================================
+
+Poly Haven assets, CC0 1.0 Universal (public domain dedication)
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Source images are the 1K diffuse and OpenGL normal maps, except where
+noted. Textures were processed for this site and encoded as WebP.
+The procedural geometry and added surface markings are local work.
+Poly Haven and the source artists do not endorse this project.
+
+barrier.webp, concrete.webp, concrete-normal.webp
+  Dirty Concrete by Rob Tuytel
+  https://polyhaven.com/a/dirty_concrete
+  Cropped and weathered for the barrier faces, with worn safety paint,
+  runoff and rust at the lifting points. Also used as exposed concrete.
+
+plaster.webp, plaster-normal.webp
+  Concrete Wall 007 by Charlotte Baglioni (photography),
+  Dario Barresi (processing) and Rico Cilliers (tiling)
+  https://polyhaven.com/a/concrete_wall_007
+  Cracked Concrete Wall by Dimitrios Savva (photography and processing)
+  and Rico Cilliers (guidance)
+  https://polyhaven.com/a/cracked_concrete_wall
+  Blended wall layers with localized erosion and weather streaks.
+
+bark.webp, bark-normal.webp
+  Bark Brown 02 by Rob Tuytel
+  https://polyhaven.com/a/bark_brown_02
+  Resampled for the root flare, trunk, limbs and twigs.
+
+leaves.webp
+  Island Tree 01 by Rob Tuytel (scanning and processing)
+  and Rico Cilliers (cleanup and processing)
+  https://polyhaven.com/a/island_tree_01
+  Leaf diffuse map only (island_tree_01_leaves_diff_1k.jpg).
+  Individual leaf cutouts arranged into four sprigs with alpha masks.

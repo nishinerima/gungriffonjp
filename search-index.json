@@ -1,7 +1,7 @@
 {
   "version": 5,
-  "pageCount": 18,
-  "recordCount": 468,
+  "pageCount": 19,
+  "recordCount": 469,
   "corrections": [
     {
       "input": "gun griffon",
@@ -20,9 +20,14 @@
       "site": "SITE INFO",
       "pageTitle": "サイト情報",
       "title": "サイト情報",
-      "text": "当サイトについて gungriffon.jpは、ゲーム「ガングリフォン」のファンサイトです。 当サイトは一個人が製作・運営しており、株式会社ゲームアーツ及びその他の企業とは一切関係ありません。 「ガングリフォン（GUNGRIFFON）」「ガングリフォンII（GUNGRIFFON II）」「ガングリフォンブレイズ（GUNGRIFFON BLAZE）」「ガングリフォン アライド ストライク（GUNGRIFFON ALLIED STRIKE）」は、いずれも株式会社ゲームアーツ及びその他の企業の商標です。これらに関するすべての知的所有権は、株式会社ゲームアーツ及びその他の企業に帰属します。 当サイトには、Amazonアソシエイト・プログラムを利用したアフィリエイトリンクがあります。 サイトの来歴 2026/8/29 OVERVIEWにシリーズ解説、GG1詳細解説、GG2詳細解説を追加 2026/7/31 サイト全面リニューアル 2003/4/1 サイト開設 運営： 西練馬 @nishinerima （旧名：ジャガイモ） サイトマップ HOME ホーム gungriffon.jpの入口 SITE INFO サイト情報 当サイトの運営情報とサイトマップ OVERVIEW シリーズ概要・作品解説 『ガングリフォン』のゲーム＆世界の解説、関連商品の情報 ガングリフォン ～ザ ユーラシアンコンフリクト～詳細解説 ガングリフォンII詳細解説 TIPS お役立ち情報 裏技、隠し要素、ゲームディスクのトラック情報 FANWORK サブサイト 西練馬駐屯地PX 同人サークル「西練馬駐屯地PX」の情報 WW3 BACKGROUND サブサイト 第三次世界大戦資料館 年表、用語など、『ガングリフォン』シリーズの世界設定資料 VIDEO サブサイト 戦研D班 プレイ動画集 NOTES 記事（作成中） 予定：ガングリフォンに関するコラム SEARCH サイト内検索",
+      "text": "当サイトについて gungriffon.jpは、ゲーム「ガングリフォン」のファンサイトです。 当サイトは一個人が製作・運営しており、株式会社ゲームアーツ及びその他の企業とは一切関係ありません。 「ガングリフォン（GUNGRIFFON）」「ガングリフォンII（GUNGRIFFON II）」「ガングリフォンブレイズ（GUNGRIFFON BLAZE）」「ガングリフォン アライド ストライク（GUNGRIFFON ALLIED STRIKE）」は、いずれも株式会社ゲームアーツ及びその他の企業の商標です。これらに関するすべての知的所有権は、株式会社ゲームアーツ及びその他の企業に帰属します。 当サイトには、Amazonアソシエイト・プログラムを利用したアフィリエイトリンクがあります。 サイトの来歴 2026/12/30 ジオラマクリエーター を追加 2026/8/29 OVERVIEWにシリーズ解説、GG1詳細解説、GG2詳細解説を追加 2026/7/31 サイト全面リニューアル 2003/4/1 サイト開設 運営： 西練馬 @nishinerima （旧名：ジャガイモ） サイトマップ HOME ホーム gungriffon.jpの入口 SITE INFO サイト情報 当サイトの運営情報とサイトマップ OVERVIEW シリーズ概要・作品解説 『ガングリフォン』のゲーム＆世界の解説、関連商品の情報 ガングリフォン ～ザ ユーラシアンコンフリクト～詳細解説 ガングリフォンII詳細解説 TIPS お役立ち情報 裏技、隠し要素、ゲームディスクのトラック情報 DIORAMA サブサイト ジオラマクリエーター AWGSを並べてポーズをつけ、好きな構図で撮影 FANWORK サブサイト 西練馬駐屯地PX 同人サークル「西練馬駐屯地PX」の情報 WW3 BACKGROUND サブサイト 第三次世界大戦資料館 年表、用語など、『ガングリフォン』シリーズの世界設定資料 VIDEO サブサイト 戦研D班 プレイ動画集 NOTES 記事（作成中） 予定：ガングリフォンに関するコラム SEARCH サイト内検索",
       "detailText": "",
       "aliases": [
+        "エーダブリュージーエス",
+        "Armored Walking Gun System",
+        "装甲歩行砲システム",
+        "装甲歩行兵器",
+        "そうこうほこうほうシステム",
         "第3次世界大戦",
         "だいさんじせかいたいせん",
         "ガングリフォン2",
@@ -30,6 +35,14 @@
       ],
       "sectionOrder": 0,
       "aliasGroups": [
+        [
+          "AWGS",
+          "エーダブリュージーエス",
+          "Armored Walking Gun System",
+          "装甲歩行砲システム",
+          "装甲歩行兵器",
+          "そうこうほこうほうシステム"
+        ],
         [
           "ガングリフォン",
           "GUNGRIFFON"
@@ -54,7 +67,7 @@
       "site": "SITE INFO",
       "pageTitle": "サイト情報",
       "title": "当サイトについて",
-      "text": "当サイトについて gungriffon.jpは、ゲーム「ガングリフォン」のファンサイトです。 当サイトは一個人が製作・運営しており、株式会社ゲームアーツ及びその他の企業とは一切関係ありません。 「ガングリフォン（GUNGRIFFON）」「ガングリフォンII（GUNGRIFFON II）」「ガングリフォンブレイズ（GUNGRIFFON BLAZE）」「ガングリフォン アライド ストライク（GUNGRIFFON ALLIED STRIKE）」は、いずれも株式会社ゲームアーツ及びその他の企業の商標です。これらに関するすべての知的所有権は、株式会社ゲームアーツ及びその他の企業に帰属します。 当サイトには、Amazonアソシエイト・プログラムを利用したアフィリエイトリンクがあります。 サイトの来歴 2026/8/29 OVERVIEWにシリーズ解説、GG1詳細解説、GG2詳細解説を追加 2026/7/31 サイト全面リニューアル 2003/4/1 サイト開設 運営： 西練馬 @nishinerima （旧名：ジャガイモ）",
+      "text": "当サイトについて gungriffon.jpは、ゲーム「ガングリフォン」のファンサイトです。 当サイトは一個人が製作・運営しており、株式会社ゲームアーツ及びその他の企業とは一切関係ありません。 「ガングリフォン（GUNGRIFFON）」「ガングリフォンII（GUNGRIFFON II）」「ガングリフォンブレイズ（GUNGRIFFON BLAZE）」「ガングリフォン アライド ストライク（GUNGRIFFON ALLIED STRIKE）」は、いずれも株式会社ゲームアーツ及びその他の企業の商標です。これらに関するすべての知的所有権は、株式会社ゲームアーツ及びその他の企業に帰属します。 当サイトには、Amazonアソシエイト・プログラムを利用したアフィリエイトリンクがあります。 サイトの来歴 2026/12/30 ジオラマクリエーター を追加 2026/8/29 OVERVIEWにシリーズ解説、GG1詳細解説、GG2詳細解説を追加 2026/7/31 サイト全面リニューアル 2003/4/1 サイト開設 運営： 西練馬 @nishinerima （旧名：ジャガイモ）",
       "detailText": "",
       "aliases": [
         "ガングリフォン2",
@@ -81,9 +94,14 @@
       "site": "SITE INFO",
       "pageTitle": "サイト情報",
       "title": "サイトマップ",
-      "text": "サイトマップ HOME ホーム gungriffon.jpの入口 SITE INFO サイト情報 当サイトの運営情報とサイトマップ OVERVIEW シリーズ概要・作品解説 『ガングリフォン』のゲーム＆世界の解説、関連商品の情報 ガングリフォン ～ザ ユーラシアンコンフリクト～詳細解説 ガングリフォンII詳細解説 TIPS お役立ち情報 裏技、隠し要素、ゲームディスクのトラック情報 FANWORK サブサイト 西練馬駐屯地PX 同人サークル「西練馬駐屯地PX」の情報 WW3 BACKGROUND サブサイト 第三次世界大戦資料館 年表、用語など、『ガングリフォン』シリーズの世界設定資料 VIDEO サブサイト 戦研D班 プレイ動画集 NOTES 記事（作成中） 予定：ガングリフォンに関するコラム SEARCH サイト内検索",
+      "text": "サイトマップ HOME ホーム gungriffon.jpの入口 SITE INFO サイト情報 当サイトの運営情報とサイトマップ OVERVIEW シリーズ概要・作品解説 『ガングリフォン』のゲーム＆世界の解説、関連商品の情報 ガングリフォン ～ザ ユーラシアンコンフリクト～詳細解説 ガングリフォンII詳細解説 TIPS お役立ち情報 裏技、隠し要素、ゲームディスクのトラック情報 DIORAMA サブサイト ジオラマクリエーター AWGSを並べてポーズをつけ、好きな構図で撮影 FANWORK サブサイト 西練馬駐屯地PX 同人サークル「西練馬駐屯地PX」の情報 WW3 BACKGROUND サブサイト 第三次世界大戦資料館 年表、用語など、『ガングリフォン』シリーズの世界設定資料 VIDEO サブサイト 戦研D班 プレイ動画集 NOTES 記事（作成中） 予定：ガングリフォンに関するコラム SEARCH サイト内検索",
       "detailText": "",
       "aliases": [
+        "エーダブリュージーエス",
+        "Armored Walking Gun System",
+        "装甲歩行砲システム",
+        "装甲歩行兵器",
+        "そうこうほこうほうシステム",
         "第3次世界大戦",
         "だいさんじせかいたいせん",
         "ガングリフォン2",
@@ -92,6 +110,14 @@
       ],
       "sectionOrder": 2,
       "aliasGroups": [
+        [
+          "AWGS",
+          "エーダブリュージーエス",
+          "Armored Walking Gun System",
+          "装甲歩行砲システム",
+          "装甲歩行兵器",
+          "そうこうほこうほうシステム"
+        ],
         [
           "ガングリフォン",
           "GUNGRIFFON"
@@ -9261,8 +9287,70 @@
       ]
     },
     {
-      "url": "/wnpx.html",
+      "url": "/diorama/",
       "pageOrder": 5,
+      "keyColor": "#bd3028",
+      "site": "DIORAMA",
+      "pageTitle": "DIORAMA CREATOR",
+      "title": "DIORAMA CREATOR",
+      "text": "DIORAMA DIORAMA CREATOR ジオラマクリエーターでは、HIGH-MACS（12式・VW-1）、ティーガー、パンターなどの3Dモデルを並べ、ポーズを調整したり、歩行や走行の一瞬を選んで撮影できます。",
+      "detailText": "",
+      "aliases": [
+        "12式装甲歩行戦闘車",
+        "ひとにしきそうこうほこうせんとうしゃ",
+        "Type 12 Armored Walking Combat Vehicle",
+        "ハイマックス",
+        "High Mobility Armored Combat System",
+        "高機動装甲戦闘システム",
+        "こうきどうそうこうせんとうシステム",
+        "ブイダブリューワン",
+        "ティーガー歩行戦闘車",
+        "ティーゲル",
+        "ティーガーほこうせんとうしゃ",
+        "Tiger",
+        "パンター歩行戦闘車",
+        "パンテル",
+        "パンターほこうせんとうしゃ",
+        "Panther"
+      ],
+      "sectionOrder": 0,
+      "aliasGroups": [
+        [
+          "12式装甲歩行戦闘車",
+          "12式",
+          "ひとにしきそうこうほこうせんとうしゃ",
+          "Type 12 Armored Walking Combat Vehicle"
+        ],
+        [
+          "HIGH-MACS",
+          "ハイマックス",
+          "High Mobility Armored Combat System",
+          "高機動装甲戦闘システム",
+          "こうきどうそうこうせんとうシステム"
+        ],
+        [
+          "VW-1",
+          "ブイダブリューワン"
+        ],
+        [
+          "ティーガー歩行戦闘車",
+          "ティーガー",
+          "ティーゲル",
+          "ティーガーほこうせんとうしゃ",
+          "Tiger"
+        ],
+        [
+          "パンター歩行戦闘車",
+          "パンター",
+          "パンテル",
+          "パンターほこうせんとうしゃ",
+          "Panther"
+        ]
+      ]
+    },
+    {
+      "url": "/wnpx.html",
+      "pageOrder": 6,
       "keyColor": "#586a32",
       "site": "西練馬駐屯地PX",
       "pageTitle": "西練馬駐屯地PX",
@@ -9416,7 +9504,7 @@
     },
     {
       "url": "/wnpx.html#px-title",
-      "pageOrder": 5,
+      "pageOrder": 6,
       "keyColor": "#586a32",
       "site": "西練馬駐屯地PX",
       "pageTitle": "西練馬駐屯地PX",
@@ -9444,7 +9532,7 @@
     },
     {
       "url": "/wnpx.html#px-sample-title",
-      "pageOrder": 5,
+      "pageOrder": 6,
       "keyColor": "#586a32",
       "site": "西練馬駐屯地PX",
       "pageTitle": "西練馬駐屯地PX",
@@ -9457,7 +9545,7 @@
     },
     {
       "url": "/wnpx.html#HAMBAI",
-      "pageOrder": 5,
+      "pageOrder": 6,
       "keyColor": "#586a32",
       "site": "西練馬駐屯地PX",
       "pageTitle": "西練馬駐屯地PX",
@@ -9526,7 +9614,7 @@
     },
     {
       "url": "/wnpx.html#JACKET",
-      "pageOrder": 5,
+      "pageOrder": 6,
       "keyColor": "#586a32",
       "site": "西練馬駐屯地PX",
       "pageTitle": "西練馬駐屯地PX",
@@ -9611,7 +9699,7 @@
     },
     {
       "url": "/wnpx.html#WNPX",
-      "pageOrder": 5,
+      "pageOrder": 6,
       "keyColor": "#586a32",
       "site": "西練馬駐屯地PX",
       "pageTitle": "西練馬駐屯地PX",
@@ -9679,7 +9767,7 @@
     },
     {
       "url": "/mu3/",
-      "pageOrder": 6,
+      "pageOrder": 7,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "ご案内",
@@ -9779,7 +9867,7 @@
     },
     {
       "url": "/mu3/#sitemap",
-      "pageOrder": 6,
+      "pageOrder": 7,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "ご案内",
@@ -9821,7 +9909,7 @@
     },
     {
       "url": "/mu3/#notice",
-      "pageOrder": 6,
+      "pageOrder": 7,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "ご案内",
@@ -9866,7 +9954,7 @@
     },
     {
       "url": "/mu3/atlas.html",
-      "pageOrder": 7,
+      "pageOrder": 8,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "戦史アトラス",
@@ -9942,7 +10030,7 @@
     },
     {
       "url": "/mu3/atlas.html#atlas-timeline",
-      "pageOrder": 7,
+      "pageOrder": 8,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "戦史アトラス",
@@ -9955,7 +10043,7 @@
     },
     {
       "url": "/mu3/atlas.html#event-title",
-      "pageOrder": 7,
+      "pageOrder": 8,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "戦史アトラス",
@@ -9968,7 +10056,7 @@
     },
     {
       "url": "/mu3/chronol.html",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -10993,7 +11081,7 @@
     },
     {
       "url": "/mu3/chronol.html#chronol-filter-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11006,7 +11094,7 @@
     },
     {
       "url": "/mu3/chronol.html#year-1996-1999-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11089,7 +11177,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-1996-germany-fields-leopard-2a6",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11122,7 +11210,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-1997-us-fields-m8-ags",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11155,7 +11243,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-1998-norinco-develops-type-90-iim",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11203,7 +11291,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-1999-japan-develops-type-99-sam-kai",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11247,7 +11335,7 @@
     },
     {
       "url": "/mu3/chronol.html#year-2001-2006-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11438,7 +11526,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2002-mdm-established",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11543,7 +11631,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2003-peu-established",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11609,7 +11697,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2004-caterpillar-biped-unveiled",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11660,7 +11748,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2004-us-upgrades-m1a2-to-a3",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11693,7 +11781,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2005-afta-agreement",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11751,7 +11839,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-afta-monroe-doctrine",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11789,7 +11877,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2005-mdm-biped-research",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11863,7 +11951,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2005-australia-upgrades-leopard-as2",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11903,7 +11991,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2006-oau-expanded",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -11961,7 +12049,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2006-civilian-bipeds-spread",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12005,7 +12093,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2006-norinco-develops-type-4-tank",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12053,7 +12141,7 @@
     },
     {
       "url": "/mu3/chronol.html#year-2007-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12127,7 +12215,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2007-russia-fields-t10",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12167,7 +12255,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2007-us-awgs-program-starts",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12221,7 +12309,7 @@
     },
     {
       "url": "/mu3/chronol.html#year-2008-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12363,7 +12451,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2008-japan-sh-program-starts",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12443,7 +12531,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2008-peu-force-established",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12476,7 +12564,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2008-apc-formed",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12537,7 +12625,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-apc-security-vacuum",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12571,7 +12659,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-four-blocs-emerge",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12646,7 +12734,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2008-us-awgs-prototype-tests",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12692,7 +12780,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2008-second-sino-vietnamese-conflict",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12758,7 +12846,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2008-apc-force-intervenes-in-vietnam",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12824,7 +12912,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2008-peu-walker-trial-starts",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -12879,7 +12967,7 @@
     },
     {
       "url": "/mu3/chronol.html#year-2009-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13102,7 +13190,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2009-japan-upgrades-type-90",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13137,7 +13225,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2009-germany-develops-leopard-3",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13177,7 +13265,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2009-apc-withdraws-from-vietnam",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13233,7 +13321,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2009-sh-prototypes-tested",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13292,7 +13380,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2009-us-selects-first-awgs",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13388,7 +13476,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2009-china-pressures-japan-constitution",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13456,7 +13544,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2009-us-second-generation-awgs-starts",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13507,7 +13595,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2009-jdw-future-weapon-paper",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13591,7 +13679,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2009-peu-walker-trial-paused",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13637,7 +13725,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2009-china-formally-demands-constitution-change",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13702,7 +13790,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2009-high-macs-concept-design",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -13804,7 +13892,7 @@
     },
     {
       "url": "/mu3/chronol.html#year-2010-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14060,7 +14148,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2010-peu-selects-leopard-3",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14100,7 +14188,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2010-norinco-develops-type-4-ii",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14148,7 +14236,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2010-japan-selects-sh-designs",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14277,7 +14365,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2010-us-splits-awgs-successor-program",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14333,7 +14421,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2010-us-marines-adopt-army-awgs",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14399,7 +14487,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2010-apc-summit-constitutional-revision",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14455,7 +14543,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2010-high-macs-project-starts",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14551,7 +14639,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2010-japan-foreign-legion-established",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14612,7 +14700,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-japan-foreign-legion-background",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14668,7 +14756,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2010-type-9-deployment-begins",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14735,7 +14823,7 @@
     },
     {
       "url": "/mu3/chronol.html#year-2011-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14890,7 +14978,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2011-first-generation-awgs-fielding",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -14986,7 +15074,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2011-new-sh-program-starts",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15045,7 +15133,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2011-high-macs-official-program",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15137,7 +15225,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2011-peu-walker-trial-resumes",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15183,7 +15271,7 @@
     },
     {
       "url": "/mu3/chronol.html#year-2012-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15377,7 +15465,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2012-awgs-fielding-expands",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15501,7 +15589,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2012-us-fields-m1a4",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15534,7 +15622,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2012-high-macs-prototype-rollout",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15632,7 +15720,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2012-high-macs-engine-flight-test",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15696,7 +15784,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2012-high-macs-fielding-test",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15773,7 +15861,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2012-high-macs-final-test",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15824,7 +15912,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2012-high-macs-standardized",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15914,7 +16002,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2012-type-12-public-demonstration",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -15973,7 +16061,7 @@
     },
     {
       "url": "/mu3/chronol.html#year-2013-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -16121,7 +16209,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2013-elephant-production-starts",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -16178,7 +16266,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2013-us-standardizes-vw1",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -16239,7 +16327,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2013-peu-selects-panther-tiger",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -16335,7 +16423,7 @@
     },
     {
       "url": "/mu3/chronol.html#year-2014-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -16519,7 +16607,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2014-china-fields-13-14-walkers",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -16599,7 +16687,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2014-1st-airmobile-division-established",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -16655,7 +16743,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2014-501st-company-established",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -16725,7 +16813,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2014-high-macs-ii-rollout",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -16809,7 +16897,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-high-macs-and-mobile-companies",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -16907,7 +16995,7 @@
     },
     {
       "url": "/mu3/chronol.html#year-2015-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -16932,7 +17020,7 @@
     },
     {
       "url": "/mu3/chronol.html#month-2015-01-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -17012,7 +17100,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-peu-resumes-egypt-border-exercises",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -17054,7 +17142,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-north-africa-tensions",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -17129,7 +17217,7 @@
     },
     {
       "url": "/mu3/chronol.html#month-2015-02-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -17425,7 +17513,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-australia-adopts-elephant",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -17483,7 +17571,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-501st-arrives-in-egypt",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -17565,7 +17653,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-501st-sorties-for-libya",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -17646,7 +17734,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-apc-attacks-peu-in-libya",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -17752,7 +17840,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-war-begins-in-libya",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -17834,7 +17922,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-501st-second-sortie-at-aujila",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -17901,7 +17989,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-504th-company-established",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -17971,7 +18059,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-26th-airborne-antitank-brigade-sorties",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18047,7 +18135,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-peu-counterattack-near-sarir",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18112,7 +18200,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-halfaya-pass-falls",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18179,7 +18267,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-501st-deployed-to-sidi-barrani",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18260,7 +18348,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-geneva-limited-war-agreement",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18318,7 +18406,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-501st-rescues-civilians",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18425,7 +18513,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-suez-canal-battle",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18535,7 +18623,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-egypt-alliance-crisis",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18611,7 +18699,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-russia-invades-ukraine",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18693,7 +18781,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-peu-north-africa-chaos",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18797,7 +18885,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-battle-of-alexandria",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18881,7 +18969,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-peu-alexandria-retreat-losses",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -18967,7 +19055,7 @@
     },
     {
       "url": "/mu3/chronol.html#month-2015-03-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -19127,7 +19215,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-501st-joins-1st-airmobile-division",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -19192,7 +19280,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-apc-peu-clash-in-ukraine",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -19272,7 +19360,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-war-spreads-to-eurasia",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -19341,7 +19429,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-germany-fields-airborne-jagdpanther",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -19423,7 +19511,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-kharkiv-airborne-operation",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -19535,7 +19623,7 @@
     },
     {
       "url": "/mu3/chronol.html#month-2015-04-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -19711,7 +19799,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-thailand-korat-field-test",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -19767,7 +19855,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-ukraine-relocates-capital-to-sevastopol",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -19844,7 +19932,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-peu-launches-full-ukraine-offensive",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -19916,7 +20004,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-battle-of-kyiv",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -20018,7 +20106,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-peu-occupies-kyiv",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -20096,7 +20184,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-siberia-declares-independence",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -20205,7 +20293,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-502nd-annihilated-at-novosibirsk",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -20310,7 +20398,7 @@
     },
     {
       "url": "/mu3/chronol.html#month-2015-05-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -20532,7 +20620,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-kola-aircraft-accident",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -20647,7 +20735,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-apc-defeated-near-ulaanbaatar",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -20730,7 +20818,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-mongolia-declares-independence",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -20804,7 +20892,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-great-wall-battle-begins",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -20877,7 +20965,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-tibet-uprising-suppressed",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -20968,7 +21056,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-501st-destroyed-jingbao-line",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21101,7 +21189,7 @@
     },
     {
       "url": "/mu3/chronol.html#month-2015-06-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21248,7 +21336,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-502nd-nuclear-warhead-recovery",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21334,7 +21422,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-tibet-declares-independence",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21387,7 +21475,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-china-repels-vietnamese-advance",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21462,7 +21550,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-china-under-strain",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21524,7 +21612,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-miyatake-meets-government",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21594,7 +21682,7 @@
     },
     {
       "url": "/mu3/chronol.html#month-2015-07-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21717,7 +21805,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-japan-backs-peace-faction-coup",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21778,7 +21866,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-china-coup-begins",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21853,7 +21941,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-china-coup",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21911,7 +21999,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-miyatake",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -21950,7 +22038,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-apc-members-declare-withdrawal",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22000,7 +22088,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-504th-deployed-to-darwin",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22080,7 +22168,7 @@
     },
     {
       "url": "/mu3/chronol.html#month-2015-08-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22245,7 +22333,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-china-dispatches-apc-withdrawal-deterrent-force",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22295,7 +22383,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-504th-reassigned-to-china",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22371,7 +22459,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-afta-declares-war-on-apc",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22440,7 +22528,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-afta-enters-war",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22523,7 +22611,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-afta-lands-at-lianyungang",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22613,7 +22701,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-504th-escorts-103rd-division",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22685,7 +22773,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-uk-leaves-peu-allies-afta",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22750,7 +22838,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-peu-cruise-missile-attack-on-britain",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22801,7 +22889,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-504th-airborne-rearguard",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22883,7 +22971,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-afta-occupies-asian-apc-states",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -22931,7 +23019,7 @@
     },
     {
       "url": "/mu3/chronol.html#month-2015-09-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -23166,7 +23254,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-afta-invades-europe",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -23237,7 +23325,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-nordic-benelux-leave-peu",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -23318,7 +23406,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-china-stabilizes-jingbao-line",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -23418,7 +23506,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-egypt-libya-conflict-resumes",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -23487,7 +23575,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-afta-advances-on-beijing",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -23557,7 +23645,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-504th-supports-yellow-river-retreat",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -23653,7 +23741,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-france-surrenders-to-afta",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -23713,7 +23801,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-504th-secures-103rd-retreat-route",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -23809,7 +23897,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-apc-collapse",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -23877,7 +23965,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-apc-surrenders-to-afta",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -23969,7 +24057,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-germany-surrenders-to-afta",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -24036,7 +24124,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-awgs-tests-at-bailingmiao",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -24111,7 +24199,7 @@
     },
     {
       "url": "/mu3/chronol.html#month-2015-10-title",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -24222,7 +24310,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-afta-captures-moscow",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -24290,7 +24378,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-peu-radicals-seize-missile-base",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -24368,7 +24456,7 @@
     },
     {
       "url": "/mu3/chronol.html#callout-moscow-nuclear-strike",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -24440,7 +24528,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-afta-retakes-missile-base",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -24507,7 +24595,7 @@
     },
     {
       "url": "/mu3/chronol.html#event-2015-world-war-three-ends",
-      "pageOrder": 8,
+      "pageOrder": 9,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "統合年表",
@@ -24567,7 +24655,7 @@
     },
     {
       "url": "/mu3/gloss.html",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -25324,7 +25412,7 @@
     },
     {
       "url": "/mu3/gloss.html#10式装甲歩行戦闘車",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -25402,7 +25490,7 @@
     },
     {
       "url": "/mu3/gloss.html#12式装甲歩行戦闘車",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -25515,7 +25603,7 @@
     },
     {
       "url": "/mu3/gloss.html#12式装甲歩行戦闘車改",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -25592,7 +25680,7 @@
     },
     {
       "url": "/mu3/gloss.html#12式装甲歩行車",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -25643,7 +25731,7 @@
     },
     {
       "url": "/mu3/gloss.html#14式装甲歩行車",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -25745,7 +25833,7 @@
     },
     {
       "url": "/mu3/gloss.html#90式戦車改",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -25769,7 +25857,7 @@
     },
     {
       "url": "/mu3/gloss.html#9式装甲歩行戦闘車",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -25879,7 +25967,7 @@
     },
     {
       "url": "/mu3/gloss.html#AFTA",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -25905,7 +25993,7 @@
     },
     {
       "url": "/mu3/gloss.html#AH-64Dロングボウ・アパッチ",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -25929,7 +26017,7 @@
     },
     {
       "url": "/mu3/gloss.html#An-225ムリヤ",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -25979,7 +26067,7 @@
     },
     {
       "url": "/mu3/gloss.html#APC",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26007,7 +26095,7 @@
     },
     {
       "url": "/mu3/gloss.html#Autruche",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26030,7 +26118,7 @@
     },
     {
       "url": "/mu3/gloss.html#AWGS",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26107,7 +26195,7 @@
     },
     {
       "url": "/mu3/gloss.html#AWGSプロジェクト",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26194,7 +26282,7 @@
     },
     {
       "url": "/mu3/gloss.html#BMX-30高射機関砲",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26246,7 +26334,7 @@
     },
     {
       "url": "/mu3/gloss.html#BMX歩行戦闘車",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26321,7 +26409,7 @@
     },
     {
       "url": "/mu3/gloss.html#C-17グローブマスターIII",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26373,7 +26461,7 @@
     },
     {
       "url": "/mu3/gloss.html#CH-47チヌーク",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26411,7 +26499,7 @@
     },
     {
       "url": "/mu3/gloss.html#CH-53シー・スタリオン",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26463,7 +26551,7 @@
     },
     {
       "url": "/mu3/gloss.html#F-117Aブラックジェット",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26487,7 +26575,7 @@
     },
     {
       "url": "/mu3/gloss.html#GAU-8",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26543,7 +26631,7 @@
     },
     {
       "url": "/mu3/gloss.html#GAU-13",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26602,7 +26690,7 @@
     },
     {
       "url": "/mu3/gloss.html#HIGH-MACS",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26715,7 +26803,7 @@
     },
     {
       "url": "/mu3/gloss.html#HIGH-MACS計画",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26785,7 +26873,7 @@
     },
     {
       "url": "/mu3/gloss.html#IMR-X歩行戦闘工兵車",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26873,7 +26961,7 @@
     },
     {
       "url": "/mu3/gloss.html#JDW",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26903,7 +26991,7 @@
     },
     {
       "url": "/mu3/gloss.html#JPN.F.L.",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26927,7 +27015,7 @@
     },
     {
       "url": "/mu3/gloss.html#Ka-50ホーカム",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -26972,7 +27060,7 @@
     },
     {
       "url": "/mu3/gloss.html#KEM",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27016,7 +27104,7 @@
     },
     {
       "url": "/mu3/gloss.html#LOSAT",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27081,7 +27169,7 @@
     },
     {
       "url": "/mu3/gloss.html#M12LOSAT",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27136,7 +27224,7 @@
     },
     {
       "url": "/mu3/gloss.html#M15A1シー・クラブ",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27202,7 +27290,7 @@
     },
     {
       "url": "/mu3/gloss.html#M15ランドクラブ",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27296,7 +27384,7 @@
     },
     {
       "url": "/mu3/gloss.html#M16 2脚歩行戦闘車",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27360,7 +27448,7 @@
     },
     {
       "url": "/mu3/gloss.html#M19A1ブルータルクラブII",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27423,7 +27511,7 @@
     },
     {
       "url": "/mu3/gloss.html#M19ブルータルクラブ",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27503,7 +27591,7 @@
     },
     {
       "url": "/mu3/gloss.html#MDM社",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27593,7 +27681,7 @@
     },
     {
       "url": "/mu3/gloss.html#OAU",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27619,7 +27707,7 @@
     },
     {
       "url": "/mu3/gloss.html#PEU",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27645,7 +27733,7 @@
     },
     {
       "url": "/mu3/gloss.html#SHプロジェクト",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27780,7 +27868,7 @@
     },
     {
       "url": "/mu3/gloss.html#V-22オスプレイ",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27819,7 +27907,7 @@
     },
     {
       "url": "/mu3/gloss.html#VW-1",
-      "pageOrder": 9,
+      "pageOrder": 10,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "用語解説",
@@ -27880,7 +27968,7 @@
     },
     {
       "url": "/mu3/commrec.html",
-      "pageOrder": 10,
+      "pageOrder": 11,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "通信記録",
@@ -27927,7 +28015,7 @@
     },
     {
       "url": "/mu3/commrec.html#gg",
-      "pageOrder": 10,
+      "pageOrder": 11,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "通信記録",
@@ -27954,7 +28042,7 @@
     },
     {
       "url": "/mu3/commrec.html#gg2",
-      "pageOrder": 10,
+      "pageOrder": 11,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "通信記録",
@@ -27989,7 +28077,7 @@
     },
     {
       "url": "/mu3/radiorec.html",
-      "pageOrder": 11,
+      "pageOrder": 12,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "放送記録",
@@ -28354,7 +28442,7 @@
     },
     {
       "url": "/mu3/radiorec.html#20150209",
-      "pageOrder": 11,
+      "pageOrder": 12,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "放送記録",
@@ -28475,7 +28563,7 @@
     },
     {
       "url": "/mu3/radiorec.html#20150212",
-      "pageOrder": 11,
+      "pageOrder": 12,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "放送記録",
@@ -28552,7 +28640,7 @@
     },
     {
       "url": "/mu3/radiorec.html#20150214",
-      "pageOrder": 11,
+      "pageOrder": 12,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "放送記録",
@@ -28700,7 +28788,7 @@
     },
     {
       "url": "/mu3/radiorec.html#20150507",
-      "pageOrder": 11,
+      "pageOrder": 12,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "放送記録",
@@ -28820,7 +28908,7 @@
     },
     {
       "url": "/mu3/radiorec.html#20150603",
-      "pageOrder": 11,
+      "pageOrder": 12,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "放送記録",
@@ -28908,7 +28996,7 @@
     },
     {
       "url": "/mu3/radiorec.html#20150817",
-      "pageOrder": 11,
+      "pageOrder": 12,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "放送記録",
@@ -29019,7 +29107,7 @@
     },
     {
       "url": "/mu3/radiorec.html#20150909",
-      "pageOrder": 11,
+      "pageOrder": 12,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "放送記録",
@@ -29139,7 +29227,7 @@
     },
     {
       "url": "/mu3/radiorec.html#20150925",
-      "pageOrder": 11,
+      "pageOrder": 12,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "放送記録",
@@ -29272,7 +29360,7 @@
     },
     {
       "url": "/mu3/comment.html",
-      "pageOrder": 12,
+      "pageOrder": 13,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "評価集",
@@ -29319,7 +29407,7 @@
     },
     {
       "url": "/mu3/comment.html#gg",
-      "pageOrder": 12,
+      "pageOrder": 13,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "評価集",
@@ -29339,7 +29427,7 @@
     },
     {
       "url": "/mu3/comment.html#gg2",
-      "pageOrder": 12,
+      "pageOrder": 13,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "評価集",
@@ -29381,7 +29469,7 @@
     },
     {
       "url": "/mu3/comment.html#add",
-      "pageOrder": 12,
+      "pageOrder": 13,
       "keyColor": "#1a0099",
       "site": "第三次世界大戦資料館",
       "pageTitle": "評価集",
@@ -29423,7 +29511,7 @@
     },
     {
       "url": "/comrade/",
-      "pageOrder": 13,
+      "pageOrder": 14,
       "keyColor": "#050505",
       "site": "戦研D班",
       "pageTitle": "CoMRADe. 戦研D班",
@@ -29699,7 +29787,7 @@
     },
     {
       "url": "/comrade/#term",
-      "pageOrder": 13,
+      "pageOrder": 14,
       "keyColor": "#050505",
       "site": "戦研D班",
       "pageTitle": "CoMRADe. 戦研D班",
@@ -29735,7 +29823,7 @@
     },
     {
       "url": "/comrade/#pre010",
-      "pageOrder": 13,
+      "pageOrder": 14,
       "keyColor": "#050505",
       "site": "戦研D班",
       "pageTitle": "CoMRADe. 戦研D班",
@@ -29991,7 +30079,7 @@
     },
     {
       "url": "/comrade/#msa010",
-      "pageOrder": 13,
+      "pageOrder": 14,
       "keyColor": "#050505",
       "site": "戦研D班",
       "pageTitle": "CoMRADe. 戦研D班",
@@ -30058,7 +30146,7 @@
     },
     {
       "url": "/comrade/#x68010",
-      "pageOrder": 13,
+      "pageOrder": 14,
       "keyColor": "#050505",
       "site": "戦研D班",
       "pageTitle": "CoMRADe. 戦研D班",
@@ -30071,7 +30159,7 @@
     },
     {
       "url": "/comrade/pre010.html",
-      "pageOrder": 14,
+      "pageOrder": 15,
       "keyColor": "#050505",
       "site": "戦研D班",
       "pageTitle": "pre010",
@@ -30480,7 +30568,7 @@
     },
     {
       "url": "/comrade/pre010.html#playlist-heading",
-      "pageOrder": 14,
+      "pageOrder": 15,
       "keyColor": "#050505",
       "site": "戦研D班",
       "pageTitle": "pre010",
@@ -30493,7 +30581,7 @@
     },
     {
       "url": "/comrade/msa010.html",
-      "pageOrder": 15,
+      "pageOrder": 16,
       "keyColor": "#050505",
       "site": "戦研D班",
       "pageTitle": "msa010",
@@ -30627,7 +30715,7 @@
     },
     {
       "url": "/comrade/msa010.html#playlist-heading",
-      "pageOrder": 15,
+      "pageOrder": 16,
       "keyColor": "#050505",
       "site": "戦研D班",
       "pageTitle": "msa010",
@@ -30640,7 +30728,7 @@
     },
     {
       "url": "/comrade/x68010.html",
-      "pageOrder": 16,
+      "pageOrder": 17,
       "keyColor": "#050505",
       "site": "戦研D班",
       "pageTitle": "x68010",
@@ -30682,7 +30770,7 @@
     },
     {
       "url": "/notes.html",
-      "pageOrder": 17,
+      "pageOrder": 18,
       "keyColor": "#00998c",
       "site": "NOTES",
       "pageTitle": "ガングリフォン関連記事",
@@ -30702,7 +30790,7 @@
     },
     {
       "url": "/notes.html#article",
-      "pageOrder": 17,
+      "pageOrder": 18,
       "keyColor": "#00998c",
       "site": "NOTES",
       "pageTitle": "ガングリフォン関連記事",

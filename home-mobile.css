@@ -7,6 +7,127 @@
  * escalation.
  */
 
+@font-face {
+  font-family: Oxanium;
+  src: url("/fonts/oxanium/oxanium-variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* DIORAMA CREATOR uses the editor's wordmark and the sky of its exported scene. */
+.home-page .home-link-band--diorama {
+  --home-title-underline: #fff;
+  background: #b7c4ce;
+}
+
+.home-page .home-link-band--diorama .home-link-band__art {
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #b7c4ce;
+}
+
+.home-page .home-diorama-scene {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: auto;
+}
+
+.home-page .home-link-band--diorama .home-link-band__art::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgb(15 24 32 / 87%), rgb(23 36 48 / 64%) 28%, transparent 53%);
+  content: "";
+}
+
+.home-page .home-link-band--diorama .home-link-band__text-link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: none;
+  padding: clamp(9rem, calc(652px - 55vw), 13.5rem) var(--home-subsite-title-left) 0;
+  color: #fff;
+  transform: none;
+}
+
+.home-page .home-link-band--diorama .home-link-band__text-link:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
+
+.home-page .home-link-band--diorama .home-link-band__category {
+  font: 800 clamp(3.75rem, 6.5vw, 8rem) / 0.9 Oxanium, Arial, sans-serif;
+  letter-spacing: -0.045em;
+}
+
+.home-page .home-link-band--diorama .home-link-band__subsite-name {
+  margin-top: 1.05rem;
+  font-size: clamp(1.35rem, 2vw, 2.15rem);
+}
+
+.home-page .home-link-band--diorama .home-link-band__description {
+  position: relative;
+  inset: auto;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1.6rem;
+  white-space: normal;
+  padding: 0.8rem 1rem;
+  border: 0;
+  background: rgb(15 24 32 / 74%);
+  line-height: 1.7;
+}
+
+@media (min-width: 761px) {
+  .home-page .home-link-band--diorama {
+    min-height: max(var(--home-band-height), 60vw);
+  }
+
+  .home-page .home-link-band--diorama .home-link-band__description {
+    font-size: clamp(0.95rem, 1.13vw, 1.18rem);
+  }
+}
+
+@media (min-width: 561px) {
+  .home-page .home-link-band--diorama .home-link-band__description > span {
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-page .home-link-band--diorama .home-link-band__text-link {
+    padding: 5.8rem 1rem 0;
+  }
+
+  .home-page .home-link-band--diorama .home-diorama-scene {
+    left: 37%;
+    width: clamp(100%, 35rem, 155%);
+    max-width: none;
+    transform: translateX(-37%);
+  }
+
+  .home-page .home-link-band--diorama .home-link-band__art::after {
+    background: linear-gradient(160deg, rgb(15 24 32 / 90%), rgb(23 36 48 / 62%) 34%, transparent 64%);
+  }
+
+  .home-page .home-link-band--diorama .home-link-band__category {
+    font-size: clamp(3rem, 15vw, 4.4rem);
+  }
+
+  .home-page .home-link-band--diorama .home-link-band__subsite-name {
+    font-size: clamp(1rem, 4.8vw, 1.35rem);
+  }
+
+  .home-page .home-link-band--diorama .home-link-band__description {
+    margin-top: 0.625rem;
+  }
+}
+
 @keyframes home-fixed-griffon-enter-mobile {
   from {
     opacity: 0;
@@ -1636,6 +1757,7 @@
 
   .home-page
     :is(
+      .home-link-band--diorama,
       .home-link-band--wnpx,
       .home-link-band--mu3
     ) {
