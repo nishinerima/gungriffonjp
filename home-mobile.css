@@ -14,6 +14,45 @@
   font-display: swap;
 }
 
+/* 2027 New Year: keep the central 16:10 composition and reveal the sides up to 3.2:1. */
+.home-page .home-newyear {
+  position: relative;
+  z-index: 45;
+  display: block;
+  scroll-margin-top: var(--home-compact-height, var(--home-mobile-bar-height));
+}
+
+.home-page .home-newyear picture,
+.home-page .home-newyear img {
+  display: block;
+  width: 100%;
+}
+
+.home-page .home-newyear img {
+  height: clamp(31.25vw, 100vh, 62.5vw);
+  height: clamp(31.25vw, 100svh, 62.5vw);
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .home-page .home-newyear img {
+    height: auto;
+    aspect-ratio: 390 / 444;
+  }
+}
+
+@media (hover: hover) {
+  .home-page .home-newyear:hover {
+    outline: 2px solid rgb(255 255 255 / 80%);
+    outline-offset: -4px;
+  }
+}
+
+.home-page .home-newyear:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: -8px;
+}
+
 /* DIORAMA CREATOR uses the editor's wordmark and the sky of its exported scene. */
 .home-page .home-link-band--diorama {
   --home-title-underline: #fff;

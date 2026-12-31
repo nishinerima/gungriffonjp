@@ -9,12 +9,12 @@
   <title>DIORAMA CREATOR | gungriffon.jp</title>
   <link rel="icon" href="/favicon.png">
   <link rel="stylesheet" href="/site.css">
-  <link rel="stylesheet" href="/diorama/diorama.css?v=18.51">
+  <link rel="stylesheet" href="/diorama/diorama.css?v=18.56">
   <link rel="modulepreload" href="/diorama/assets/vendor/three.module.min.js">
   <link rel="modulepreload" href="/diorama/models.js?v=18.52.1">
   <link rel="modulepreload" href="/diorama/assets/models/awgs-motion.js?v=18.52.1">
-  <link rel="preload" href="/diorama/assets/thumbnails.json?v=18.48" as="fetch" crossorigin fetchpriority="low">
-  <script type="module" src="/diorama/app.js?v=18.52.1"></script>
+  <link rel="preload" href="/diorama/assets/thumbnails.json?v=18.53" as="fetch" crossorigin fetchpriority="low">
+  <script type="module" src="/diorama/app.js?v=18.56.1&amp;r=2"></script>
 </head>
 <body>
 <div id="studio">
@@ -54,6 +54,14 @@
         <svg id="placement-border" aria-hidden="true"><path/><path/></svg>
         <svg id="axis-guide" aria-hidden="true"></svg>
         <div id="crop" hidden></div>
+        <button id="newyear" data-act="newyear" aria-label="年賀状" aria-pressed="true" title="通常版に切り替える" hidden>
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke-width="1.4" d="M1 16.5H12M20 16.5H31M1 19.5H13.5M18.5 19.5H31"/>
+              <path stroke-width="1.8" d="M7.5 27C13.1 24.5 14.7 18.3 18 13C21.6 7.3 26.4 4.8 28 7.8C30.1 11.7 20.2 13.8 16 17.5C11.8 13.8 2 10.6 4.1 6.5C5.9 3 11 7 14 13C17.3 18.3 18.9 24.5 24.5 27"/>
+            </g>
+          </svg>
+        </button>
         <div id="nav">
           <button data-act="all" title="全景に戻す" aria-label="全景に戻す" data-icon="fit">全景</button>
           <button data-act="near" title="センタリング" aria-label="センタリング" data-icon="near"></button>

@@ -1,6 +1,7 @@
 import * as T from '/diorama/assets/vendor/three.module.min.js';
 import { toRad, legsOf } from '/diorama/models.js?v=18.52.1';
 import { detailedProp, prepareProp as prepareScenery } from '/diorama/scenery.js?v=18.35';
+import { sheep, sheepContact, sheepPose } from '/diorama/sheep.js?v=18.54';
 const exhibits={
   kemRound:'MGM-166 KEM', javelinRound:'FGM-148 ジャヴェリン', stingerRound:'AIM-92 スティンガー',
   hydraEmpty:'ハイドラ70ポッド', apfsds140:'APFSDS（装弾筒あり）', apfsds140Dart:'APFSDS（飛翔体のみ）',
@@ -88,6 +89,7 @@ async function loadExhibits(){
 }
 
 export function prepareProp(type){
+  if(type==='javelinKadomatsu')return prepareProp('javelinRound');
   if(!Object.hasOwn(exhibits,type))return prepareScenery(type);
   if(!templates.has(type)){
     exhibitLoad??=loadExhibits().finally(()=>{exhibitLoad=null});
@@ -104,9 +106,11 @@ export const stages = {
 export const props = {
   barrier: '防護壁', ruin: '崩れた壁', gravel: '瓦礫', bags: '土嚢', obstacle: '対戦車障害物',
   pine: '針葉樹', tree: '広葉樹', bush: '茂み', house: '建物', container: 'コンテナ',
-  pole: '電柱', lamp: '街路灯', drums: 'ドラム缶', rail: 'ガードレール',
+  pole: '電柱', lamp: '街路灯', drums: 'ドラム缶', rail: 'ガードレール', sheep: '羊',
   ...exhibits,
 };
+// Loadable in saved works without adding a seasonal tile to the catalogue.
+Object.defineProperty(props,'javelinKadomatsu',{value:'門松（ジャヴェリン）'});
 
 export const initialStage = () => ({
   terrain:'road', style:'model', sky:'clear', horizon:'hills', time:'day',
@@ -117,7 +121,7 @@ export const backgrounds = {
   steel:['ブルーグレー','#b7c4ce'], green:['グリーンバック','#00ff00'],
 };
 export const legacyBackgrounds={sand:'#e1d1b5',white:'#fafafa'};
-const backdrop=s=>s.backdrop==='custom'?s.backdropColor:legacyBackgrounds[s.backdrop]??backgrounds[s.backdrop][1];
+const backdrop=s=>s.backdrop==='custom'?s.backdropColor:legacyBackgrounds[s.backdrop]??(backgrounds[s.backdrop]??backgrounds.mist)[1];
 
 function rng(seed) {
   return () => ((seed = Math.imul(seed,1664525)+1013904223 >>> 0) / 4294967296);
@@ -909,6 +913,85 @@ function scenery(type){
   return mesh;
 }
 
+// Tail ends on the floor, tiers high enough to stagger the deployed fins.
+// The individual meshes share both detail levels with the ordinary exhibit.
+function kadomatsu(){
+  const group=new T.Group(),round=templates.get('javelinRound');
+  if(!round)throw Error('展示用の小物を読み込んでください。');
+  const stems=[[0,-.19,1.52,0],[-.148,.169,1.16,6],[.148,.169,.87,0]];
+  for(const [x,z,scale,roll] of stems){
+    const missile=round.clone();
+    missile.rotation.x=-PI/2;
+    missile.scale.setScalar(scale);
+    // Stagger the vanes around the actual shaft, offset in the exhibit.
+    missile.rotateZ(toRad(roll));
+    const offset=V(0,.16706*scale,0).applyQuaternion(missile.quaternion);
+    missile.position.set(x,.541*scale,z).sub(offset);
+    group.add(missile);
+  }
+
+  // The wrapping follows the outer tangents of the three tubes. At this
+  // height all three have a plain cylindrical section between the fin sets.
+  const cords=new Hardware('javelinKadomatsu');
+  const red='#dc2029',white='#fff8eb';
+  cords.base=[53,0];
+  const wrap=[];
+  for(let i=0;i<96;i++){
+    const angle=i*PI/48,dx=Math.cos(angle),dz=Math.sin(angle);
+    let edge=-Infinity,point;
+    for(const [x,z,s] of stems){
+      const radius=.062*s+.004;
+      const projection=x*dx+z*dz+radius;
+      if(projection>edge){
+        edge=projection;
+        point=V(x+radius*dx,0,z+radius*dz);
+      }
+    }
+    const prev=wrap.at(-1);
+    if(prev&&prev.distanceTo(point)>.08){
+      for(let k=1;k<10;k++)wrap.push(prev.clone().lerp(point,k/10));
+    }
+    wrap.push(point);
+  }
+  // Round paper cords, with each bight returning across the centre
+  // before the free ends fall away. The crossing makes the knot.
+  const radius=.005,level=.219;
+  const front=wrap.findIndex(p=>p.z>0&&Math.abs(p.x)<.015);
+  const around=wrap.slice(front+1).concat(wrap.slice(0,front));
+  for(const side of [-1,1]){
+    const color=side>0?red:white;
+    const belt=around.map(p=>V(p.x,level+side*.0055,p.z));
+    if(side>0)belt.reverse();
+    const line=[
+      [-.016,side*.0055,.243],
+      [-.009,.001,.26],[.008,.009,.281],
+      [.081,.060,.28],[.142,.083,.272],[.167,.064,.268],
+      [.158,.036,.264],[.114,.021,.261],[.036,.014,.262],
+      [.011,.013,.265],[-.008,.004,.278],
+      [-.01,-.009,.292],[.002,-.014,.296],[.031,-.026,.295],
+      [.075,-.087,.283],[.134,-.13,.267]
+    ];
+    const strand=line.map(([x,y,z],i)=>V(x*side,level+y,z+(i>=1&&i<=12?side*.006:0)));
+    // Run the second cord along the inside of the loop.
+    const parallel=strand.map((p,i)=>{
+      const d=strand[Math.min(i+1,strand.length-1)].clone().sub(strand[Math.max(0,i-1)]);
+      return p.clone().addScaledVector(V(d.y,-d.x,0).normalize(),side*.011);
+    });
+    // Each colour is one continuous cord from tail to tail. Join the
+    // bights through the wrap, leaving no cut ends at the crossing.
+    parallel[0].set(.016*side,level+side*.0055,.243);
+    const path=new T.CatmullRomCurve3([...parallel.reverse(),...belt,...strand]);
+    const tube=new T.TubeGeometry(path,280,radius,8,false);
+    cords.add(tube,V(),V(1,1,1),color);
+    tube.dispose();
+  }
+  const tie=cords.make();
+  finishSurface(tie,cords.finish);
+  tie.geometry.setIndex(cords.triangles);
+  group.add(tie);
+  return group;
+}
+
 const templates=new Map(), sharedGeometry=new WeakSet(), pending=new Set();
 let requestDraw;
 function prepare(type) {
@@ -928,7 +1011,7 @@ function registerProp(type,template){
 export function prop(type) {
   if (!templates.has(type)) {
     if(Object.hasOwn(exhibits,type))throw Error('展示用の小物を読み込んでください。');
-    registerProp(type,detailedProp(type) || scenery(type));
+    registerProp(type,type==='javelinKadomatsu'?kadomatsu():type==='sheep'?sheep(PropFinish,indexLevels):detailedProp(type) || scenery(type));
   }
   prepare(type);
   return templates.get(type).clone();
@@ -981,6 +1064,20 @@ function groundBounds(type,object,box) {
   return footprints.get(type);
 }
 
+// The sheep keep a common material and a lazy full/preview pair per stance.
+// Switch only the geometry so placement previews retain their own opacity.
+const sheepVariants=[];
+function sheepVariant(pose){
+  const standing=templates.get('sheep');
+  if(!pose)return standing;
+  if(!sheepVariants[pose]){
+    const mesh=sheep(PropFinish,indexLevels,pose,standing.material);
+    sharedGeometry.add(mesh.geometry);
+    sheepVariants[pose]=mesh;
+  }
+  return sheepVariants[pose];
+}
+
 export class Item {
   constructor(type) {
     this.type=type;
@@ -989,6 +1086,13 @@ export class Item {
     this.footprint=groundBounds(type,this.object,this.box);
   }
   move(unit) {
+    if(this.type==='sheep'&&sheepPose(unit)!==(this.sheepPose??0)){
+      this.sheepPose=sheepPose(unit);
+      const template=sheepVariant(this.sheepPose);
+      this.object.geometry=template.geometry;
+      this.box.setFromObject(template);
+      this.footprint=groundBounds(this.sheepPose ? template : this.type,template,this.box);
+    }
     this.object.position.set(unit.x,unit.height,unit.z);
     this.object.rotation.set(-toRad(unit.pitch),toRad(unit.yaw),toRad(unit.roll),'YXZ');
     this.object.scale.setScalar(unit.scale);
@@ -997,16 +1101,22 @@ export class Item {
   pose(unit) {this.move(unit)}
   detail(moving,camera,height) {
     // Shared attributes and separate indices. Never reduce a still or PNG.
-    const full=templates.get(this.type).geometry,far=distantShapes.get(full);
+    const bundle=this.type==='javelinKadomatsu';
+    const template=this.sheepPose ? sheepVariants[this.sheepPose] : templates.get(bundle?'javelinRound':this.type);
+    const full=template.geometry;
+    const far=distantShapes.get(full);
     if(!far)return;
     let useFar=false;
     if(moving&&camera?.isPerspectiveCamera&&height){
       const p=this.box.getCenter(v).applyMatrix4(this.object.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
       const px=height*camera.projectionMatrix.elements[5]*this.object.scale.x/(2*Math.max(.01,-p.z));
       const maxPx=this.type==='hydraEmpty'?280:85;
-      useFar=px<(this.object.geometry===far?maxPx*1.17:maxPx);
+      const current=bundle?this.object.children[0].geometry:this.object.geometry;
+      useFar=px<(current===far?maxPx*1.17:maxPx);
     }
-    this.object.geometry=useFar?far:full;
+    if(bundle){
+      for(const child of this.object.children)if(child.geometry===full||child.geometry===far)child.geometry=useFar?far:full;
+    }else this.object.geometry=useFar?far:full;
   }
   bounds(ray) {
     const box=this.box;
@@ -1577,7 +1687,7 @@ function studioBoard(root, ground, plain, channels) {
   shade.rotation.x=-PI/2;shade.position.y=-.795;root.add(shade);
   const table=new T.Mesh(new T.PlaneGeometry(550,550),new T.MeshStandardMaterial({color:ground,roughness:.85}));
   table.rotation.x=-PI/2;table.position.y=-.805;table.receiveShadow=true;root.add(table);
-  return table;
+  return {table,shade};
 }
 
 // A small, seeded atlas keeps the far tree line varied without loading any
@@ -1792,9 +1902,7 @@ export class Stage {
     this.sun=new T.DirectionalLight();
     this.hemi=new T.HemisphereLight();
     this.rim=new T.DirectionalLight();
-    this.rim.position.set(4,8,-9);
-    this.fill=new T.DirectionalLight(0xe5eeff,1);
-    this.fill.position.set(-3,5,7);
+    this.fill=new T.DirectionalLight();
     scene.add(this.sun,this.sun.target,this.hemi,this.rim,this.fill,this.set,this.sky);
     this.sun.castShadow=true;
     const shadow=this.sun.shadow;
@@ -1805,6 +1913,22 @@ export class Stage {
     shadow.bias=-.00014;
     scene.background=new T.Color();
     this.scene.fog=new T.FogExp2();
+  }
+
+  // Load the mountain only when first requested. A failed module fetch
+  // can stay in the browser's module map, so retry with a fresh URL.
+  prepareBackdrop(key,signal) {
+    if(key!=='fuji'||this.fuji)return null;
+    const retry=this.fujiAttempts??0;
+    this.fujiAttempts=retry+1;
+    return import('/diorama/fuji.js?v=18.55'+(retry?'&retry='+retry:'')).then(({createFuji,fujiLight})=>{
+      signal.throwIfAborted();
+      const view=createFuji();
+      view.visible=false;
+      this.scene.add(view);
+      this.fuji=view;
+      this.fujiLight=fujiLight;
+    });
   }
 
   async ready() {
@@ -1878,21 +2002,45 @@ export class Stage {
   update(s) {
     const model=s.style==='model', key=[s.style,s.terrain,model?'':s.horizon].join('/');
     if(this.key!==key) {this.build(s);this.key=key}
+    const sunrise=model&&s.backdrop==='fuji'&&!!this.fuji;
+    if(this.fuji)this.fuji.visible=sunrise;
+    // Keep the user's regular lights in the saved scene even in this mode.
+    // Contact shadows, dust and the controls use the same lighting as the renderer.
+    if(sunrise)s={...s,...this.fujiLight};
+    this.lighting=s;
     const evening=!model&&s.time!=='day', gray=!model&&s.sky!=='clear', mist=!model&&s.sky==='fog';
     const warmth=new T.Color(s.warmth>0?'#ffb879':'#b4d3ff');
     const y=toRad(evening ? Math.max(5,s.elevation*.32) : s.elevation), az=toRad(s.direction);
     this.sun.position.set(Math.cos(y)*Math.sin(az),Math.sin(y),Math.cos(y)*Math.cos(az)).multiplyScalar(48);
     const factor=s.brightness/100;
     this.sun.color.set(evening ? (s.time==='dawn'?'#ffd5a8':'#ffae71'):'#fff1dd').lerp(warmth,Math.abs(s.warmth)/100);
-    this.sun.intensity=factor*(gray?1.42:evening?3.5:model?3.9:3.3);
     this.sun.shadow.radius=s.softness;
     this.sun.shadow.intensity=s.shadow/100*(gray?.38:1);
-    this.hemi.color.set(model?'#f0f5ff':evening?'#b2c4f0':'#ddeeff');
-    this.hemi.groundColor.set(model?'#c5b4a1':s.terrain==='snow'?'#c4d3e1':'#968674');
-    this.hemi.intensity=factor*(gray?2.2:evening?1:model?1.45:1.62);
-    this.rim.color.set(evening?'#ffdcac':'#e1efff');
-    this.rim.intensity=factor*(model?1.52:.55);
-    this.fill.intensity=factor*(model?.64:evening?.18:.43);
+    if(sunrise) {
+      // At 6° the direct light grazes the ground. Keep the shadows tied to
+      // the sun, with softer light from the warm horizon and cool sky.
+      this.sun.intensity=10*factor;
+      this.hemi.color.set('#ccdfff');
+      this.hemi.groundColor.set('#f3c3a2');
+      this.hemi.intensity=1.37*factor;
+      this.rim.position.set(10,1,-5);
+      this.rim.color.set('#ffb66d');
+      this.rim.intensity=1.85*factor;
+      this.fill.position.set(-6,1,4);
+      this.fill.color.set('#e9efff');
+      this.fill.intensity=1.04*factor;
+    } else {
+      this.sun.intensity=factor*(gray?1.42:evening?3.5:model?3.9:3.3);
+      this.hemi.color.set(model?'#f0f5ff':evening?'#b2c4f0':'#ddeeff');
+      this.hemi.groundColor.set(model?'#c5b4a1':s.terrain==='snow'?'#c4d3e1':'#968674');
+      this.hemi.intensity=factor*(gray?2.2:evening?1:model?1.45:1.62);
+      this.rim.position.set(4,8,-9);
+      this.rim.color.set(evening?'#ffdcac':'#e1efff');
+      this.rim.intensity=factor*(model?1.52:.55);
+      this.fill.position.set(-3,5,7);
+      this.fill.color.set(0xe5eeff);
+      this.fill.intensity=factor*(model?.64:evening?.18:.43);
+    }
     const sky=this.sky.material.uniforms;
     sky.zenithColor.value.set(gray?'#778391':evening?'#546a91':'#397bb3');
     sky.horizonColor.value.set(mist?'#c0c7cb':evening?'#ffbd88':gray?'#c4c8c7':'#c8dbeb');
@@ -1903,7 +2051,11 @@ export class Stage {
     const fog=this.scene.fog;
     if(model) {
       fog.color.set(backdrop(s));
-      if(this.table)this.table.material.color.copy(fog.color).multiplyScalar(.54);
+      if(this.table){
+        const {table,shade}=this.table;
+        table.visible=shade.visible=!sunrise;
+        table.material.color.copy(fog.color).multiplyScalar(.54);
+      }
     } else fog.color.copy(sky.horizonColor.value);
     this.scene.background.copy(fog.color);
     fog.density=s.terrain==='none'?0:model?.002:mist?.04:gray?.013:.0065;
@@ -1921,6 +2073,7 @@ export function contactShadows(type) {
     c.fillStyle=g;c.fillRect(0,0,96,96);
     contactMap=tex(c);
   }
+  if(type==='sheep')return sheepContact(contactMap);
   const plane=new T.PlaneGeometry(1,1);
   const mat=new T.MeshBasicMaterial({map:contactMap,depthWrite:false,transparent:true,toneMapped:false});
   const m=new T.Mesh(plane,mat);m.rotation.x=-PI/2;obj.add(m);

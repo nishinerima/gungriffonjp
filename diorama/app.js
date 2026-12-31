@@ -3,8 +3,9 @@ import { Fleet, Machine, createUnit, machines, retired, poseSpecs, poses, setPos
   legSide, manualLeg, setLegMode, bodyValue, resetPart, readPoseValues, readStores,
   isType12, isAir, canAim, mounts, stationKeys, storesCode, storesFrom } from '/diorama/models.js?v=18.52.1';
 import { applyLegEdit, constrainPose, manualRange } from '/diorama/limits.js?v=18.50';
-import { Stage, Item, prepareProp, rollerDust, contactShadows, width, depth, stages, backgrounds, legacyBackgrounds, props, initialStage } from '/diorama/stage.js?v=18.52.1';
-import { View, ratios, initialCamera, frameSize, photoSize } from '/diorama/camera.js?v=18.52.1';
+import { Stage, Item, prepareProp, rollerDust, contactShadows, width, depth, stages, backgrounds, legacyBackgrounds, props, initialStage } from '/diorama/stage.js?v=18.56.1&r=2';
+import { newYearScene, sunriseCamera } from '/diorama/newyear.js?v=18.56.1&r=2';
+import { View, ratios, initialCamera, frameSize, photoSize } from '/diorama/camera.js?v=18.54';
 import { stride, period, canRoll } from '/diorama/motion.js?v=18.52.1';
 import { guideVectors, showAxes, clearAxes, renderJets } from '/diorama/axes.js?v=18.52.1';
 
@@ -25,6 +26,7 @@ const glyphs={
   camera:'M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
   box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',
   sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M19 19l-1.5-1.5M5 19l1.5-1.5M19 5l-1.5 1.5',
+  sunrise:'M2 16h20M6 16a6 6 0 0 1 12 0M12 3v3M3.5 7.5l2 2M20.5 7.5l-2 2M5 20h14',
   fit:'M4 13l-2 6h20l-2-6M5 15l2-3h2l2 3M6 12V8h4v4M5 9H3m10 6 2-4h2l2 4M14 11V5h4v6m0-4h3',
   near:'M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6',
 
@@ -93,7 +95,11 @@ function choices(act,selected,entries,count=3,style='') {
 }
 
 const defaultCamera=()=>({...initialCamera(),x:-1.4,y:3.25,az:-3,el:24,distance:33,focus:28});
-function sample() {
+const newYearEdition=true;
+const yearButton=$('#newyear');
+let yearActive=newYearEdition,otherScene=null;
+function sample(year=yearActive) {
+  if(year)return newYearScene();
   const leader=createUnit('highmacs',-.45,4.55), panther=createUnit('panther',5.65,-2.75);
   leader.yaw=19;panther.yaw=-12;
   setPose(leader,'fire');setPose(panther,'watch');
@@ -124,10 +130,11 @@ const thumbName=u=>machines[u.type] ? [u.type,gearCode(u),u.gait||u.pose,u.paint
   u.paint==='skySplit'?u.upperColor:'',u.paint==='skySplit'?u.lowerColor:''].join(':') : u.type;
 const stateCopy=x=>structuredClone(x);
 
-let state=sample(), selected=0,tab='pose',part='胴体';
+let state=sample(), selected=0,tab=yearActive?'photo':'pose',part='胴体';
 let menu='', prompt=null, activeLoad=null, busy=false, started=false;
 let drag=null, frame=0, fullTimer=0, statusTimer=0, capture=false;
-const pointers=new Map(), instances=[], undo=[], redo=[];
+const pointers=new Map(), instances=[];
+let undo=[], redo=[];
 const scene=new T.Scene(), fleet=new Fleet();
 let view,stage;
 const border=$('#placement-border');
@@ -162,7 +169,20 @@ function objectName(i) {
   const same=state.units.map((unit,j)=>nameOf(unit)===label?j:-1).filter(j=>j>=0);
   return same.length>1 ? label+'（'+(same.indexOf(i)+1)+'）' : label;
 }
+function syncOverview(){
+  const b=$('#nav [data-act=all]'), sunrise=!!stage.fuji?.visible;
+  const glyph=sunrise?'sunrise':'fit';
+  if(b.dataset.icon===glyph)return;
+  b.dataset.icon=glyph;
+  b.title=sunrise?'日の出の構図に戻す':'全景に戻す';
+  b.setAttribute('aria-label',b.title);
+  b.innerHTML=icon(glyph)+(sunrise?'日の出':'全景');
+}
 function actionState() {
+  syncOverview();
+  yearButton.hidden=!newYearEdition||!started;
+  yearButton.setAttribute('aria-pressed',String(yearActive));
+  yearButton.title=yearActive?'通常版に切り替える':'年賀状に切り替える';
   $('[data-act=undo]').disabled=!undo.length;
   $('[data-act=redo]').disabled=!redo.length;
   if(view)view.largeScene=state.units.some(isLarge);
@@ -202,7 +222,7 @@ function clearFloorStop(){
 function lock(yes) {
   if(yes){pointers.clear();drag=null}
   busy=yes;
-  for(const node of $$('#header .tools,#inventory,#editor,#nav,#view-actions')) node.inert=yes||!started;
+  for(const node of $$('#header .tools,#inventory,#editor,#nav,#view-actions,#newyear')) node.inert=yes||!started;
   el.setAttribute('aria-busy',String(yes));
 }
 // Let the browser paint the notice before synchronous geometry and shader work.
@@ -253,6 +273,7 @@ async function loadOpening(items,job,initial){
     await fleet.fast.load(items,signal);
     if(!initial||activeLoad!==job||job.signal.aborted||started)return;
     for(const u of items){
+      if(!machines[u.type])continue;
       const model=new Machine(u.type,fleet.fast);
       opening.push(model);
       model.pose(u);
@@ -266,29 +287,40 @@ async function loadOpening(items,job,initial){
   }
 }
 let retry=null;
-async function withData(items,apply,sceneLoad='') {
+async function withData(items,apply,sceneLoad='',backdrop='') {
   if (busy) return;
   const initial=sceneLoad==='start',placing=sceneLoad==='place';
   const ids=items.flatMap(assetNames);
   const materials=items.filter(u=>oneOf(u.type,props)).map(u=>prepareProp(u.type)).filter(Boolean);
-  const cached=!materials.length&&ids.every(id=>fleet.cache.has(id));
+  const job=new AbortController();
+  const scenery=stage.prepareBackdrop(backdrop,job.signal);
+  const cached=!scenery&&!materials.length&&ids.every(id=>fleet.cache.has(id));
   if(cached&&!sceneLoad) {
     apply();
     if(ids.some(id=>!fleet.fast.cache.has(id)))loadOpening(items,new AbortController(),false);
     return;
   }
-  const job=new AbortController();
   activeLoad=job;
   lock(true);
-  const message=placing?nameOf(items[0])+'を読み込み中…':sceneLoad?'ジオラマを読み込み中…':'モデルを読み込み中…';
-  status(message,'',true);
+  const message=placing?nameOf(items[0])+'を読み込み中…':sceneLoad?'ジオラマを読み込み中…':
+    scenery?'背景を読み込み中…':'モデルを読み込み中…';
+  if(scenery&&!sceneLoad)status();
+  else status(message,'',true);
   const timer=setTimeout(()=>status(message,button('stop','中止'),true),200);
   const limit=setTimeout(()=>job.abort('timeout'),45000);
   try {
     // Queue the small payloads first. Never wait for a preview on cache
     // hits, cancellation, a slow connection or a missing optional file.
     if(ids.length)loadOpening(items,job,initial);
-    const loading=Promise.all([afterPaint(),fleet.load(items,job.signal),...materials]);
+    // The mountain and flock can already be shown while the machine loads.
+    // Keep these props for the final scene, without creating a second flock.
+    const ground=Promise.all([afterPaint(),scenery,...materials]).then(()=>{
+      if(!initial||backdrop!=='fuji'||activeLoad!==job||job.signal.aborted)return;
+      stage.update(state.stage);syncOverview();
+      items.forEach((unit,i)=>{if(oneOf(unit.type,props))refreshInstance(i)});
+      draw();
+    });
+    const loading=Promise.all([ground,fleet.load(items,job.signal)]);
     await Promise.race([loading,new Promise((_,reject)=>job.signal.addEventListener('abort',()=>reject(job.signal.reason),{once:true}))]);
     job.signal.throwIfAborted();
     if (activeLoad!==job) return;
@@ -309,12 +341,16 @@ async function withData(items,apply,sceneLoad='') {
     }
   } catch(e) {
     if(activeLoad!==job) return;
-    if(initial)clearOpening();
-    retry=()=>withData(items,apply,sceneLoad);
+    if(initial){
+      clearOpening();trimInstances(0);
+      stage.update(initialStage());syncOverview();view.invalidateLight();draw();
+    }
+    retry=()=>withData(items,apply,sceneLoad,backdrop);
     const aborted=job.signal.aborted && job.signal.reason!=='timeout';
     job.abort();
     if(aborted && !initial) {note('読み込みを中止しました。');return}
-    status(aborted?'読み込みを中止しました。':'モデルを読み込めませんでした。',button('retry','再試行')+(initial?button('empty','空の舞台'):button('dismiss','閉じる')));
+    const failure=scenery?(sceneLoad?'ジオラマを読み込めませんでした。':'背景を読み込めませんでした。'):'モデルを読み込めませんでした。';
+    status(aborted?'読み込みを中止しました。':failure,button('retry','再試行')+(initial?button('empty','空の舞台'):button('dismiss','閉じる')));
     if(!aborted) console.warn('Model load:',e);
   } finally {
     clearTimeout(limit);clearTimeout(timer);
@@ -330,7 +366,7 @@ function updateDust(entry,u) {
     entry.dust=rollerDust(u.type);
     scene.add(entry.dust.object);
   }
-  entry.dust?.update(entry.model,u,state.stage);
+  entry.dust?.update(entry.model,u,stage.lighting);
 }
 function refreshInstance(i,moveOnly=false) {
   const u=visibleUnit(state.units[i]);
@@ -348,16 +384,19 @@ function refreshInstance(i,moveOnly=false) {
   }
   if (moveOnly) entry.model.move(u);
   else entry.model.pose(u);
-  entry.contact.update(entry.model,u,state.stage);
+  entry.contact.update(entry.model,u,stage.lighting);
   updateDust(entry,u);
   view.invalidateLight();
 }
+function trimInstances(count) {
+  while(instances.length>count){
+    const entry=instances.pop();
+    if(entry){entry.dust?.dispose();entry.contact.dispose();entry.model.dispose()}
+  }
+}
 function applyScene() {
   stage.update(state.stage);
-  while(instances.length>state.units.length) {
-    const entry=instances.pop();
-    entry.dust?.dispose();entry.contact.dispose();entry.model.dispose();
-  }
+  trimInstances(state.units.length);
   state.units.forEach((_,i)=>refreshInstance(i));
   view.invalidateLight();
   draw();
@@ -369,7 +408,7 @@ function restore(from,to) {
     to.push(snapshot());from.pop();state=data.data;selected=data.selected;
     data.tracks.forEach((m,i)=>{if(m)tracks.set(state.units[i],{...m,last:0})});
     cancel();applyScene();renderUI();
-  });
+  },'',data.data.stage.backdrop);
 }
 function updateCrop() {
   const box=$('#crop');
@@ -538,7 +577,9 @@ function draw(interactive=false,lens='',navigation=false) {
     if(preview)view.configure(state.camera);
     if(draftShadow&&!preview)view.invalidateLight();
     draftShadow=preview&&(draftShadow||view.renderer.shadowMap.needsUpdate);
-    for(const {model} of instances)model.detail(preview,view.camera,view.previewHeight(ratio),!!navigating);
+    // During startup the machine's slot may still be empty.
+    const height=view.previewHeight(ratio);
+    instances.forEach(({model})=>model.detail(preview,view.camera,height,!!navigating));
     const highlight=['place','pose','paint'].includes(tab) && (!border.classList.contains('active')||prompt?.lastPlaced===current()) &&
       !$('#studio').classList.contains('wide') && current();
     view.render(state.camera,preview,false,!navigating&&highlight?currentModel()?.object:null,lens,ratio);
@@ -574,6 +615,20 @@ function select(i,mode=tab) {
   if(!machines[current().type] && ['pose','paint'].includes(tab)) tab='place';
   renderUI(true);
 }
+const sheepJitter=true;
+// A new sheep has one set of choices from its first preview until release.
+// Never randomise a copy, a thumbnail or a saved animal on reconstruction.
+function nextPlacement(type) {
+  const unit=createUnit(type);
+  if(type==='sheep'){
+    unit.sheepPose=Math.floor(Math.random()*3);
+    if(sheepJitter){
+      unit.yaw=Math.floor(Math.random()*360)-180;
+      unit.scale=(95+Math.floor(Math.random()*3)*5)/100;
+    }
+  }
+  return unit;
+}
 function addUnit(unit,repeat=false){
   const reason=placementLimit(unit.type);
   if(reason){cancel();note(reason);return}
@@ -581,7 +636,11 @@ function addUnit(unit,repeat=false){
   state.units.push(unit);selected=state.units.length-1;part='胴体';
   if(repeat){
     prompt.lastPlaced=unit;
-    prompt.preview?.show(null);
+    if(unit.type==='sheep'){
+      prompt.preview?.dispose();
+      prompt.preview=null;
+      prompt.unit=nextPlacement(unit.type);
+    }else prompt.preview?.show(null);
   }else cancel();
   refreshInstance(selected);select(selected,'place');
   const bounds=currentModel().bounds().bounds;
@@ -773,7 +832,7 @@ const thumbnails=new Map(), waiting=new Set();
 let presets;
 async function loadThumbnails(){
   try{
-    const r=await fetch('/diorama/assets/thumbnails.json?v=18.48',{priority:'low',signal:AbortSignal.timeout(15000)});
+    const r=await fetch('/diorama/assets/thumbnails.json?v=18.53',{priority:'low',signal:AbortSignal.timeout(15000)});
     if(!r.ok)throw Error('Thumbnail pack unavailable');
     const images=Object.entries(await r.json());
     if(!images.length||images.some(([,v])=>typeof v!=='string'||!v.startsWith('data:image/webp;base64,')))
@@ -970,6 +1029,7 @@ function ranges(scope,arr) {
 function dataFor(scope) {
   if(scope==='item')return current();
   if(scope==='body')return current()?.values;
+  if(scope==='stage')return stage.lighting;
   return state[scope];
 }
 // controlsFor reuses its definitions for each equipment / gait combination.
@@ -1340,10 +1400,19 @@ function stagePanel() {
   html+=section('地面',choices('terrain',s.terrain,stages),jumpTo('照明の調整へ','reset-light'));
   const custom=s.backdrop==='custom'||oneOf(s.backdrop,legacyBackgrounds);
   const color=legacyBackgrounds[s.backdrop]??s.backdropColor??'#ffffff';
-  html+=section('背景色','<div class="stage-colors">'+colorStrip('backdrop',s.backdrop,backgrounds)+
+  html+=section('背景','<div class="stage-colors">'+colorStrip('backdrop',s.backdrop,backgrounds)+
     '<label class="backdrop-picker'+(custom?' active':'')+'" title="好きな色を指定">'+
-    '<input type="color" id="backdrop-color" aria-label="好きな色を指定" value="'+color+'">'+icon('mix')+'</label></div>');
-  return html+section('照明',ranges('stage',lights),button('reset-light','初期値に戻す','','','reset'));
+    '<input type="color" id="backdrop-color" aria-label="好きな色を指定" value="'+color+'">'+icon('mix')+'</label></div>'+
+    choices('backdrop',s.backdrop,{fuji:'富士山と初日の出'},1));
+  return html+section('照明','<p id="fixed-light">朝日の位置に合わせて照明を固定しています。</p>'+ranges('stage',lights),
+    button('reset-light','初期値に戻す','','','reset'));
+}
+function syncLighting(){
+  const fixed=state.stage.backdrop==='fuji';
+  panel.querySelector('[data-act=jump][data-key=reset-light]').hidden=fixed;
+  panel.querySelector('#fixed-light').hidden=!fixed;
+  panel.querySelector('[data-act=reset-light]').disabled=fixed;
+  for(const input of panel.querySelectorAll('[data-scope=stage]'))input.disabled=fixed;
 }
 function photoPanel() {
   const c=state.camera;
@@ -1364,16 +1433,19 @@ function photoPanel() {
     section('カメラ',ranges('camera',cameraAxes)+ranges('camera',optics(view.largeScene||c.focus>125?320:125))+row(button('focus','ピントを合わせる','','ghost','target')),button('camera-reset','カメラを初期化','','ghost','reset'))+
     section('画像の長辺',choices('size',c.size,sizes)+row(button('download','PNGを保存（'+photoSize(c,el).join(' × ')+'）','','primary','down')));
 }
-function rebuildPanel(top=false) {
-  endGuide();
-  const old=panel.scrollTop;
+function syncTabs(){
   $('#view-actions').hidden=tab==='photo';
-  const u=current();
-  if(!machines[u?.type]&&['pose','paint'].includes(tab))tab='place';
   for(const b of $$('#tabs button')){
     if(b.dataset.key===tab) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
   }
-  if(tab==='stage')panel.innerHTML=stagePanel();
+}
+function rebuildPanel(top=false) {
+  endGuide();
+  const old=panel.scrollTop;
+  const u=current();
+  if(!machines[u?.type]&&['pose','paint'].includes(tab))tab='place';
+  syncTabs();
+  if(tab==='stage'){panel.innerHTML=stagePanel();syncLighting()}
   else if(tab==='photo')panel.innerHTML=photoPanel();
   else if(!u)panel.innerHTML='<div class="empty"><h2>空の舞台</h2>'+
     (state.hidden?.length?'非表示の簡易モデル'+state.hidden.length+'点は保存時に残ります。':'')+tool('add','機体や小物を追加','plus')+button('sample','作例を開く','','ghost')+'</div>';
@@ -1386,7 +1458,7 @@ function objectButtons(list=false){
   return state.units.map((u,i)=>{
     const name=objectName(i),m=playback(u);
     const description=m?(m.playing?'▶ ':'Ⅱ ')+gaitNames[m.gait]:machines[u.type]?smallName(u):'小物';
-    const short=name.replace(' ブラッドレー','').replace(' コマンチ','').replace('HIGH-MACS','HM').replace('（旧データ）','（旧）');
+    const short=name.replace('（ジャヴェリン）','').replace(' ブラッドレー','').replace(' コマンチ','').replace('HIGH-MACS','HM').replace('（旧データ）','（旧）');
     const activity=m?' data-playback="'+(m.playing?'playing':'paused')+'"':'';
     const label=m?gaitNames[m.gait]+(m.playing?' 再生中':' 一時停止'):description;
     const selectButton='<button data-act="select" data-key="'+i+'"'+activity+' aria-pressed="'+(i===selected)+'" aria-label="'+name+' '+label+'">'+
@@ -1468,6 +1540,7 @@ function fileHelp(){
     '<p>画面上の<strong>「保存」</strong>を押すと、作品のファイルが端末にダウンロードされます。機体や小物の配置、ポーズ、舞台、カメラの状態をまとめて残しておけます。</p>'+
     '<p class="aside">※作品のファイルは「～.diorama.json」という形式です。</p>'+
     '<p class="aside">※自動保存はありません。大事なジオラマは閉じる前に保存しておきましょう！</p>'+
+    (newYearEdition?'<p>左上の水引のボタンで年賀状と通常版を切り替えられます。保存できるのは表示中の作品です。両方を残すには、ページを閉じたり再読み込みしたりする前に、それぞれ保存してください。</p>':'')+
     '<h3>'+icon('folder')+'保存した作品をもう一度見る</h3>'+
     '<p><strong>「開く」</strong>を押し、保存しておいた作品のファイルを選んでください。</p>'+
     '<p class="aside">※ファイルを開くと、今の画面はその作品に切り替わってしまいます。作っている最中のジオラマを残しておきたい場合は、かならず先に保存してください。</p>'+
@@ -1743,7 +1816,7 @@ function parseFile(text) {
     return c;
   };
   const stage=initialStage();
-  for(const [key,dict] of Object.entries({style:{model:1,field:1},terrain:stages,backdrop:{...backgrounds,...legacyBackgrounds,custom:true},...climates}))
+  for(const [key,dict] of Object.entries({style:{model:1,field:1},terrain:stages,backdrop:{...backgrounds,...legacyBackgrounds,custom:true,fuji:true},...climates}))
     enumInto(stage,raw.stage,key,dict);
   // Retain the camera and lighting from field scenes, but open on the tabletop.
   stage.style='model';
@@ -1757,7 +1830,13 @@ function parseFile(text) {
     check(typeof from.type==='string' && knownType(from.type));
     const u=createUnit(from.type);
     rangesInto(u,from,[...position,...turn,...scaling]);
-    if(oneOf(u.type,props)){units.push(u);continue}
+    if(oneOf(u.type,props)){
+      if(u.type==='sheep'&&from.sheepPose!==undefined){
+        check([0,1,2].includes(from.sheepPose));
+        u.sheepPose=from.sheepPose;
+      }
+      units.push(u);continue;
+    }
     check(isRecord(from.values));
     check(u.scale===1 && typeof from.color==='string' && /^#[a-fA-F0-9]{6}$/.test(from.color));
     u.color=from.color;
@@ -1796,7 +1875,7 @@ function loadScene(next) {
   withData(next.units,()=>{
     remember();state=next;selected=next.units.length?0:-1;
     cancel();applyScene();renderUI(true);
-  },'open');
+  },'open',next.stage.backdrop);
 }
 async function openFile(file) {
   if(!file||busy)return;
@@ -1838,11 +1917,13 @@ function updateValue(input,final=false) {
   if(input.id==='backdrop-color'){
     const s=state.stage;
     if(s.backdrop!=='custom'||s.backdropColor!==input.value){
+      const restore=s.backdrop==='fuji';
       beginRange(input);
       s.backdrop='custom';s.backdropColor=input.value;
       for(const b of panel.querySelectorAll('[data-act=backdrop]'))b.setAttribute('aria-pressed','false');
       input.parentElement.classList.add('active');
-      stage.update(s);
+      if(restore){updateStage();syncOverview();syncLighting();syncValues('stage')}
+      else stage.update(s);
     }
   } else if(input.type==='color') {
     const u=current(),key=input.dataset.color||'color';
@@ -1855,7 +1936,7 @@ function updateValue(input,final=false) {
     if(final){rebuildPanel();rebuildList()}
   } else {
     const {scope,field}=input.dataset;
-    if(!field)return;
+    if(!field||scope==='stage'&&state.stage.backdrop==='fuji')return;
     const num=input.valueAsNumber;
     const lo=Number(input.min),hi=Number(input.max);
     const value=clamp(num,lo,hi);
@@ -1906,7 +1987,7 @@ function updateValue(input,final=false) {
     }
     if(scope==='stage') {
       stage.update(state.stage);
-      if(field==='shadow')instances.forEach((v,i)=>v.contact.update(v.model,visibleUnit(state.units[i]),state.stage));
+      if(field==='shadow')instances.forEach((v,i)=>v.contact.update(v.model,visibleUnit(state.units[i]),stage.lighting));
       if(field==='brightness')instances.forEach((entry,i)=>updateDust(entry,visibleUnit(state.units[i])));
       view.invalidateLight();
     } else if(scope!=='camera') {
@@ -2056,13 +2137,16 @@ function changeStage(key,value){
   const s=state.stage;
   if (s[key]===value)return;
   remember();cancel();s[key]=value;
-  stage.update(s);
+  updateStage();renderUI();draw();
+}
+function updateStage(){
+  stage.update(state.stage);
   instances.forEach((entry,i)=>{
     const u=visibleUnit(state.units[i]);
-    if(key==='terrain')entry.contact.update(entry.model,u,state.stage);
+    entry.contact.update(entry.model,u,stage.lighting);
     updateDust(entry,u);
   });
-  view.invalidateLight();renderUI();draw();
+  view.invalidateLight();
 }
 function wide() {
   const active=$('#studio').classList.toggle('wide');
@@ -2075,8 +2159,37 @@ function wide() {
 function startScene(data) {
   state=data;
   selected=state.units.length?0:-1;
-  tab=state.units.length?'pose':'place';
+  tab=state.units.length?(yearActive?'photo':'pose'):'place';
   started=true;cancel();applyScene();renderUI(true);
+}
+// Keep the two works (including animation tracks keyed by unit) in this tab only.
+function activateWork(work) {
+  ({state,yearActive,selected,tab,part,station,advanced,undo,redo}=work);
+  pointers.clear();drag=null;rangeEdit=null;
+  for(const u of state.units){
+    const motion=playback(u);
+    if(motion)motion.last=0;
+  }
+  applyScene();renderUI(true);
+  panel.scrollTop=work.scroll;
+}
+async function switchWork() {
+  if(!newYearEdition||!started||drag||prompt||capture||busy)return;
+  const keyboard=yearButton.matches(':focus-visible');
+  const next=otherScene??{state:sample(false),yearActive:false,selected:0,tab:'pose',part:'胴体',
+    station:'armR',advanced:false,undo:[],redo:[],scroll:0};
+  await withData(next.state.units,()=>{
+    // Snapshot at commit time so cancelling or retrying never loses intervening edits.
+    const currentWork={state,yearActive,selected,tab,part,station,advanced,undo,redo,scroll:panel.scrollTop};
+    try{
+      activateWork(next);
+      otherScene=currentWork;
+    }catch(error){
+      activateWork(currentWork);
+      throw error;
+    }
+  },'switch',next.state.stage.backdrop);
+  if(keyboard&&document.activeElement===document.body)yearButton.focus({preventScroll:true});
 }
 function scrollPanelTo(action='part') {
   const section=panel.querySelector(action==='stores'?'[data-station]':'[data-act="'+action+'"]')?.closest('section');
@@ -2101,11 +2214,15 @@ function dispatchAction(a,k,b=null) {
   const previous=b!==null&&document.activeElement===b;
   if (a==='stop') {activeLoad?.abort();return}
   if (busy)return;
+  if(a==='newyear'){switchWork();return}
   if(prompt&&a!=='cancel'&&a!=='dismiss'&&(a!=='save'||prompt.repeat))cancel();
   if(a==='stride'){startMotion(k);return}
   if(a==='dismiss'){status();return}
   if(a==='retry'){status();retry?.();return}
-  if(a==='empty'){status();startScene({...sample(),units:[]});lock(false);return}
+  if(a==='empty'){
+    status();startScene({units:[],stage:initialStage(),camera:defaultCamera(),views:[]});
+    lock(false);return;
+  }
   if(a==='cancel') {cancel();return}
   if(a==='close') {dialog.close();return}
   if(a==='wide') {wide();return}
@@ -2160,7 +2277,7 @@ function dispatchAction(a,k,b=null) {
     if(!galleryUnits.includes(k)&&!oneOf(k,props))return;
     const reason=placementLimit(k);
     if(reason){dialog.close();note(reason);return}
-    const unit=createUnit(k);
+    const unit=nextPlacement(k);
     const place=async signal=>{
       if(state.camera.y>=8 && state.units.some(u=>isAir(u.type))){
         const {x,y,z,az,el,distance,focus,fov}=initialCamera();
@@ -2198,7 +2315,7 @@ function dispatchAction(a,k,b=null) {
   }
   if(a==='sample') {
     const data=sample();
-    withData(data.units,()=>{remember();startScene(data)},'sample');return;
+    withData(data.units,()=>{remember();startScene(data)},'sample',data.stage.backdrop);return;
   }
   if(a==='copy') {
     const reason=placementLimit(u.type);
@@ -2214,14 +2331,29 @@ function dispatchAction(a,k,b=null) {
     cancel();const model=currentModel();
     view.center(c,model.bounds().bounds,a==='ground',model);cameraChanged();return;
   }
+  if(a==='all'&&state.stage.backdrop==='fuji'){
+    const target=sunriseCamera(c.ratio);
+    target.size=c.size;
+    if(Object.keys(target).some(key=>c[key]!==target[key])){
+      remember();state.camera=target;cameraChanged();
+    }
+    return;
+  }
   if (a==='all'){cancel();home();return}
   if (a==='camera-reset'){
     remember();
     state.camera={...defaultCamera(),ratio:c.ratio,size:c.size};
     rebuildPanel();cameraChanged();return;
   }
+  if(a==='backdrop'&&k==='fuji'){
+    withData([],()=>changeStage(a,k),'',k).then(()=>{
+      if(previous&&!busy)panel.querySelector('[data-act=backdrop][data-key=fuji]')?.focus({preventScroll:true});
+    });
+    return;
+  }
   if (['terrain','backdrop'].includes(a))changeStage(a,k);
   else if(a==='reset-light'){
+    if(state.stage.backdrop==='fuji')return;
     remember();
     for(const [field] of lights)state.stage[field]=initialStage()[field];
     applyScene();rebuildPanel();
@@ -2498,7 +2630,8 @@ function start(){
       status('3D表示が中断しました。保存ボタンから編集データを保存できます。');
     });
     el.addEventListener('webglcontextrestored',()=>{view.invalidateLight();draw();status()});
-    withData(state.units,()=>startScene(state),'start');
+    syncTabs();syncOverview();
+    withData(state.units,()=>startScene(state),'start',state.stage.backdrop);
     welcome.addEventListener('close',()=>el.focus({preventScroll:true}),{once:true});
     welcome.showModal();
     loadThumbnails();

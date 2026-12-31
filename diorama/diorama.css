@@ -116,6 +116,29 @@ main { flex:1;display:grid;grid-template-columns:minmax(0,1fr) var(--rail);min-h
   box-shadow:0 2px 8px #28241915,0 0 0 1px #36321e0b;
 }
 #modes { top:16px;left:16px }
+#newyear {
+  position:absolute;top:16px;left:16px;width:44px;height:44px;padding:0;
+  background:#fff;color:var(--muted);border:2px solid white;border-radius:10px;
+  box-shadow:0 2px 8px #28241929,0 0 0 1px #36321e14;
+}
+#newyear svg { width:32px;height:32px }
+#newyear[aria-pressed=true] { background:var(--accent);color:#fff }
+#newyear[aria-pressed=true]::after {
+  content:"✓";position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;
+  width:15px;height:15px;border-radius:50%;background:var(--accent-dark);color:white;
+  border:1.5px solid white;font:700 11px/1 sans-serif;
+}
+@media (forced-colors:active) { #newyear[aria-pressed=true]::after { border-color:ButtonText } }
+#newyear:focus-visible { outline-offset:2px }
+#studio.wide #newyear,#viewport:has(#prompt:not([hidden])) #newyear { display:none }
+@media (hover:hover) {
+  #newyear[aria-pressed=false]:hover { color:var(--ink);background:var(--pale) }
+  #newyear[aria-pressed=true]:hover { background:var(--accent-dark) }
+}
+@media (max-width:810px) {
+  #newyear { top:10px;left:max(10px,env(safe-area-inset-left)) }
+  #newyear svg { width:28px;height:28px }
+}
 #nav { top:16px;right:16px }
 #nav button,#modes button,#view-actions button { min-height:34px;font-size:13px }
 #modes button[aria-pressed=true],#nav button[aria-pressed=true] { background:var(--ink);color:white }
@@ -625,7 +648,11 @@ dialog::backdrop { background:#11141373 }
 .mount label::after { content:"";width:10px;height:10px;border-radius:50%;border:2px solid white;background:currentColor;box-shadow:0 1px 3px #0005 }
 .mount:has(button[aria-pressed=true]) label::after,.mount:hover label::after { box-shadow:0 0 0 3px #ffede2bb,0 0 0 4px currentColor }
 .swatches,.coat,.pickers,.pickers label { display:flex;align-items:center;gap:6px }
-.stage-colors { display:grid;grid-template-columns:4fr 1fr;gap:6px }
+.stage-colors { display:grid;grid-template-columns:4fr 1fr;gap:6px;margin-bottom:7px }
+.choices>button[data-act=backdrop] { min-height:42px;gap:8px }
+#fixed-light { margin:0 0 12px;font-size:13px;line-height:1.55 }
+#fixed-light:not([hidden])+.ranges { opacity:.6 }
+#fixed-light+.ranges input:disabled { cursor:not-allowed }
 .backdrop-picker {
   display:grid;position:relative;place-items:center;cursor:pointer;
   padding:3px;border:2px solid transparent;border-radius:7px;
