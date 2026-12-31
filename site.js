@@ -195,7 +195,11 @@
   const landingMeasuredSections = [
     ...new Set([...griffonSurfaces, ...parallaxSections, ...subsiteSections]),
   ];
-  const rootStyle = document.body.style;
+  const brand = header.querySelector('.home-lp-header__brand');
+  const headerSurface = header.querySelector('.home-lp-header__surface');
+  const lockup = brand.querySelector('.home-lp-header__lockup');
+  const fanLabel = brand.querySelector('p');
+  let previousHeader;
   let carouselIndex = 0;
   let carouselTimer;
   let carouselSwipeStart;
@@ -265,9 +269,150 @@
     if (style.getPropertyValue(property) === value) return;
     style.setProperty(property, value);
   };
-  const removeLandingStyleProperty = (style, property) => {
-    if (!style.getPropertyValue(property)) return;
-    style.removeProperty(property);
+  const directMotion = CSS.supports('translate', '0 1px') && CSS.supports('scale', '1');
+  const motionGroups = new Map();
+  const subsiteEffects = new Map();
+  const sheets = ['atlas', 'timeline', 'glossary'].map((name) => ({
+    style: landing.querySelector('.home-ww3-sheet--' + name).style,
+    property: '--home-ww3-' + name + '-angle',
+  }));
+
+  // Keep rotations and depth on transform. Only the scroll offset changes here.
+  const configureLandingEffects = () => {
+    motionGroups.forEach((groups, section) => {
+      for (const [depth, group] of Object.entries(groups)) {
+        section.style.removeProperty('--home-parallax-' + depth);
+        group.targets.forEach(({ style }) => style.removeProperty('translate'));
+      }
+      groups.back.overlay?.style.removeProperty('--home-art-back');
+    });
+    motionGroups.clear();
+    subsiteEffects.forEach(({ focus, brightness }, section) => {
+      section.style.removeProperty('--home-subsite-dim');
+      focus.forEach((el) => el.style.removeProperty('--home-subsite-focus'));
+      brightness.forEach((el) => el.style.removeProperty('--home-subsite-brightness'));
+    });
+    subsiteEffects.clear();
+    sheets.forEach(({ style, property }) => style.removeProperty(property));
+
+    const pc = desktop.matches;
+    const screens = '.home-comrade-screen';
+    const video = reducedMotion.matches ? screens : '.home-link-band__art--comrade';
+    subsiteSections.forEach((section) => {
+      subsiteEffects.set(section, {
+        focus: section.querySelectorAll(pc
+          ? '.home-link-band__art--wnpx, .home-ww3-sheet, .home-ww3-card-shadow, ' + video
+          : screens),
+        brightness: section.querySelectorAll(pc
+          ? '.home-link-band__art:not(.home-link-band__art--wnpx)' : screens),
+      });
+    });
+    if (reducedMotion.matches) return;
+
+    const rates = pc
+      ? { near: [-0.045, 44], mid: [-0.095, 88], far: [-0.17, 150], back: [0.032, 36] }
+      : { near: [-0.18, 104], mid: [-0.11, 68], far: [-0.06, 40], back: [0.022, 20] };
+    parallaxSections.forEach((section) => {
+      const groups = {};
+      motionGroups.set(section, groups);
+      for (const [depth, [rate, limit]] of Object.entries(rates)) {
+        groups[depth] = { rate, limit, targets: [] };
+      }
+      if (pc && section.matches('.home-link-band--mu3, .home-link-band--comrade')) {
+        groups.back.overlay = section.querySelector('.home-ww3-stage') || section;
+      }
+    });
+    if (!directMotion) return;
+
+    const add = (selector, depth, factor = 1) => {
+      landing.querySelectorAll(selector).forEach((el) => {
+        const groups = motionGroups.get(el.closest('[data-home-parallax]'));
+        if (groups) groups[depth].targets.push({ style: el.style, factor });
+      });
+    };
+    const addScreens = (names, depth, factor) => {
+      add(names.split(' ').map((name) => screens + '--' + name).join(', '), depth, factor);
+    };
+    add('.home-wnpx-scene__camo', 'back', 0.22);
+    if (!pc) {
+      add('.home-wnpx-pins', 'near', 0.34);
+      add('.home-wnpx-bigsight', 'mid', 0.28);
+      add('.home-wnpx-plate', 'far', 0.18);
+      add('.home-wnpx-jacket', 'far', 0.44);
+      add('.home-ww3-stage__backdrop', 'back', 0.35);
+      add('.home-ww3-brand', 'back', 0.38);
+      add('.home-ww3-sheet', 'mid', 0.4);
+      addScreens('focus', 'near', 0.72);
+      addScreens('m r', 'near', 0.58);
+      addScreens('c e g i l o', 'mid', 0.68);
+      addScreens('a b d f h j k n p q', 'far', 0.72);
+      return;
+    }
+
+    add('.home-link-band__ghost', 'far');
+    add('.home-wnpx-plate--far', 'far', 0.15);
+    add('.home-wnpx-plate--near', 'mid', -0.31);
+    add('.home-wnpx-bigsight img', 'far', 0.25);
+    add('.home-wnpx-pins', 'far', 0.42);
+    add('.home-wnpx-jacket', 'far', 0.72);
+    add('.home-ww3-stage__backdrop--info', 'mid', 0.8);
+    add('.home-ww3-stage__backdrop--zone-a', 'mid', 1.15);
+    add('.home-ww3-stage__backdrop--zone-b', 'mid', 0.65);
+    add('.home-ww3-stage__backdrop--zone-c', 'mid', 0.95);
+    add('.home-ww3-sheet', 'mid');
+    add('.home-ww3-stage__architecture', 'back');
+    add('.home-comrade-projector', 'far', 0.18);
+    addScreens('focus', 'far', 1);
+    addScreens('c g m r', 'far', 0.82);
+    addScreens('f p q', 'near', 0.42);
+    addScreens('b d j l', 'mid', 0.72);
+    addScreens('a e h i k n o', 'mid', 1);
+    const signals = {
+      mid: { 3: 0.58, 5: 0.64, 7: 0.68, 10: 0.58, 12: 0.62, 14: 0.56,
+        18: 0.7, 20: 0.78, 22: 0.84, 24: 0.88, 26: 0.72, 28: 0.8 },
+      far: { 1: 0.86, 2: 0.72, 4: 0.9, 6: 0.82, 8: 0.76, 9: 0.9, 11: 0.82,
+        13: 0.78, 15: 0.84, 16: 0.92, 17: 0.88, 19: 0.8, 21: 0.92,
+        23: 0.76, 25: 0.82, 27: 0.9 },
+    };
+    for (const [depth, factors] of Object.entries(signals)) {
+      for (const [id, factor] of Object.entries(factors)) {
+        add('.home-comrade-signal--' + id.padStart(2, '0'), depth, factor);
+      }
+    }
+  };
+
+  const updateParallax = (section, distance) => {
+    const groups = motionGroups.get(section);
+    if (!groups) return;
+    for (const depth in groups) {
+      const group = groups[depth];
+      const { rate, limit, targets, overlay } = group;
+      if (directMotion && !targets.length && !overlay) continue;
+      const shift = Number(clamp(distance * rate, -limit, limit).toFixed(2));
+      if (group.shift === shift) continue;
+      group.shift = shift;
+      if (!directMotion) {
+        section.style.setProperty('--home-parallax-' + depth, shift + 'px');
+        continue;
+      }
+      if (overlay) overlay.style.setProperty('--home-art-back', shift + 'px');
+      for (const { style, factor } of targets) {
+        style.translate = '0 ' + shift * factor + 'px';
+      }
+    }
+  };
+
+  const updateSubsite = (section, focus, dim, brightness) => {
+    const effects = subsiteEffects.get(section);
+    if (effects.previous === focus) return;
+    effects.previous = focus;
+    if (desktop.matches) {
+      section.style.setProperty('--home-subsite-dim', dim.toFixed(4));
+    }
+    const opacity = focus.toFixed(4);
+    const light = brightness.toFixed(4);
+    effects.focus.forEach((el) => el.style.setProperty('--home-subsite-focus', opacity));
+    effects.brightness.forEach((el) => el.style.setProperty('--home-subsite-brightness', light));
   };
   const isLandingSectionNearby = (rect, viewportHeight) =>
     rect.bottom >= -viewportHeight && rect.top <= viewportHeight * 2;
@@ -656,30 +801,28 @@
     }
 
     if (griffon) {
-      setLandingStyleProperty(
-        griffon.style,
-        'width',
-        `${mobileGriffonWidth.toFixed(2)}px`
-      );
-      setLandingStyleProperty(
-        griffon.style,
-        'left',
-        `${mobileGriffonLeft.toFixed(2)}px`
-      );
-      setLandingStyleProperty(
-        griffon.style,
-        'top',
-        `${mobileGriffonTop.toFixed(2)}px`
-      );
+      const scale = directMotion ? mobileGriffonWidth / mobileBaseWidth : 1;
+      if (directMotion) {
+        griffon.style.width = mobileBaseWidth + 'px';
+        griffon.style.left = '0px';
+        griffon.style.top = '0px';
+        griffon.style.translate =
+          mobileGriffonLeft.toFixed(2) + 'px ' + mobileGriffonTop.toFixed(2) + 'px';
+        griffon.style.scale = String(scale);
+      } else {
+        griffon.style.width = mobileGriffonWidth.toFixed(2) + 'px';
+        griffon.style.left = mobileGriffonLeft.toFixed(2) + 'px';
+        griffon.style.top = mobileGriffonTop.toFixed(2) + 'px';
+      }
       griffon.classList.toggle('is-docking', mobileDockProgress > 0);
       griffon.classList.toggle(
         'is-undocking',
         Boolean(undockMotionStarted)
       );
-    }
 
-    const griffonRect = griffon?.getBoundingClientRect();
-    if (griffonRect) {
+      // The layer clips are in unscaled coordinates, the surfaces in viewport pixels.
+      const height = mobileGriffonWidth * mobileGriffonAspect;
+      const griffonRect = { top: mobileGriffonTop, bottom: mobileGriffonTop + height, height };
       const nextMobileActiveGriffonSurfaces = new Set(
         griffonLayers
           .filter(({ surface }) => {
@@ -712,12 +855,12 @@
           return;
         }
 
-        const clipTop = clamp(visibleTop - griffonRect.top, 0, griffonRect.height);
+        const clipTop = clamp(visibleTop - griffonRect.top, 0, height) / scale;
         const clipBottom = clamp(
           griffonRect.bottom - visibleBottom,
           0,
-          griffonRect.height
-        );
+          height
+        ) / scale;
         setLandingStyleProperty(
           layer.style,
           'clip-path',
@@ -748,38 +891,13 @@
       : parallaxSections;
 
     mobileParallaxSections.forEach((section) => {
-      if (reducedMotion.matches) {
-        removeLandingStyleProperty(section.style, '--home-parallax-near');
-        removeLandingStyleProperty(section.style, '--home-parallax-mid');
-        removeLandingStyleProperty(section.style, '--home-parallax-far');
-        removeLandingStyleProperty(section.style, '--home-parallax-back');
-        return;
-      }
+      if (reducedMotion.matches) return;
 
       const rect = landingSectionRects.get(section);
       if (!rect) return;
       if (!isLandingSectionNearby(rect, viewportHeight)) return;
       const distance = rect.top + rect.height * 0.5 - viewportHeight * 0.5;
-      setLandingStyleProperty(
-        section.style,
-        '--home-parallax-near',
-        `${clamp(distance * -0.18, -104, 104).toFixed(2)}px`
-      );
-      setLandingStyleProperty(
-        section.style,
-        '--home-parallax-mid',
-        `${clamp(distance * -0.11, -68, 68).toFixed(2)}px`
-      );
-      setLandingStyleProperty(
-        section.style,
-        '--home-parallax-far',
-        `${clamp(distance * -0.06, -40, 40).toFixed(2)}px`
-      );
-      setLandingStyleProperty(
-        section.style,
-        '--home-parallax-back',
-        `${clamp(distance * 0.022, -20, 20).toFixed(2)}px`
-      );
+      updateParallax(section, distance);
     });
 
     const mobileSubsiteSections = mobileLandingSectionsPrimed
@@ -799,17 +917,7 @@
       const availableHeight = Math.max(1, Math.min(rect.height, viewportHeight));
       const visibleRatio = clamp(visibleHeight / availableHeight, 0, 1);
       const focus = smoothstep(clamp((visibleRatio - 0.2) / 0.62, 0, 1));
-      setLandingStyleProperty(section.style, '--home-subsite-focus', focus.toFixed(4));
-      setLandingStyleProperty(
-        section.style,
-        '--home-subsite-dim',
-        (0.5 * (1 - focus)).toFixed(4)
-      );
-      setLandingStyleProperty(
-        section.style,
-        '--home-subsite-brightness',
-        mix(0.34, 1, focus).toFixed(4)
-      );
+      updateSubsite(section, focus, 0.5 * (1 - focus), mix(0.34, 1, focus));
     });
 
     mobileLandingSectionsPrimed = true;
@@ -834,33 +942,23 @@
     const brandStartTop = clamp(viewportHeight * 0.1, 48, 96);
     const brandStartLeft = clamp(viewportWidth * 0.05, 32, 72);
 
-    setLandingStyleProperty(rootStyle, '--home-hero-height', `${headerHeight.toFixed(2)}px`);
-    setLandingStyleProperty(
-      rootStyle,
-      '--home-brand-scale',
-      mix(1, 0.37, headerProgress).toFixed(4)
-    );
-    setLandingStyleProperty(
-      rootStyle,
-      '--home-brand-top',
-      `${mix(brandStartTop, 16, headerProgress).toFixed(2)}px`
-    );
-    setLandingStyleProperty(
-      rootStyle,
-      '--home-brand-left',
-      `${brandStartLeft.toFixed(2)}px`
-    );
-    setLandingStyleProperty(
-      rootStyle,
-      '--home-fan-label-gap',
-      `${mix(1.5, 0.35, headerProgress).toFixed(3)}rem`
-    );
-    setLandingStyleProperty(
-      rootStyle,
-      '--home-fan-label-scale',
-      mix(1, 1.38, headerProgress).toFixed(4)
-    );
     const headerCompact = headerProgress > 0.985;
+    if (
+      previousHeader?.progress !== headerProgress ||
+      previousHeader.top !== brandStartTop ||
+      previousHeader.left !== brandStartLeft
+    ) {
+      previousHeader = { progress: headerProgress, top: brandStartTop, left: brandStartLeft };
+      const height = headerHeight.toFixed(2) + 'px';
+      brand.style.height = height;
+      headerSurface.style.height = height;
+      lockup.style.setProperty('--home-brand-left', brandStartLeft.toFixed(2) + 'px');
+      lockup.style.top = mix(brandStartTop, 16, headerProgress).toFixed(2) + 'px';
+      lockup.style.transform = 'scale(' + mix(1, 0.37, headerProgress).toFixed(4) + ')';
+      fanLabel.style.marginTop = headerCompact
+        ? '0px' : mix(1.5, 0.35, headerProgress).toFixed(3) + 'rem';
+      fanLabel.style.transform = 'scale(' + mix(1, 1.38, headerProgress).toFixed(4) + ')';
+    }
     document.body.classList.toggle('is-home-header-compact', headerCompact);
     if (headerCompact && !headerWasCompact) {
       window.clearTimeout(headerRevealTimer);
@@ -1081,41 +1179,13 @@
     setLandingStyleProperty(dockLayer.style, 'opacity', String(dockProgress));
 
     parallaxSections.forEach((section) => {
-      if (reducedMotion.matches) {
-        removeLandingStyleProperty(section.style, '--home-parallax-near');
-        removeLandingStyleProperty(section.style, '--home-parallax-mid');
-        removeLandingStyleProperty(section.style, '--home-parallax-far');
-        removeLandingStyleProperty(section.style, '--home-parallax-back');
-        removeLandingStyleProperty(section.style, '--home-ww3-atlas-angle');
-        removeLandingStyleProperty(section.style, '--home-ww3-timeline-angle');
-        removeLandingStyleProperty(section.style, '--home-ww3-glossary-angle');
-        return;
-      }
+      if (reducedMotion.matches) return;
 
       const rect = landingSectionRects.get(section);
       if (!rect) return;
       if (!isLandingSectionNearby(rect, viewportHeight)) return;
       const distance = rect.top + rect.height * 0.5 - viewportHeight * 0.5;
-      setLandingStyleProperty(
-        section.style,
-        '--home-parallax-near',
-        `${clamp(distance * -0.045, -44, 44).toFixed(2)}px`
-      );
-      setLandingStyleProperty(
-        section.style,
-        '--home-parallax-mid',
-        `${clamp(distance * -0.095, -88, 88).toFixed(2)}px`
-      );
-      setLandingStyleProperty(
-        section.style,
-        '--home-parallax-far',
-        `${clamp(distance * -0.17, -150, 150).toFixed(2)}px`
-      );
-      setLandingStyleProperty(
-        section.style,
-        '--home-parallax-back',
-        `${clamp(distance * 0.032, -36, 36).toFixed(2)}px`
-      );
+      updateParallax(section, distance);
 
       if (section.classList.contains('home-link-band--mu3')) {
         const openStart = viewportHeight * 0.92;
@@ -1123,21 +1193,10 @@
         const pageOpen = smoothstep(
           clamp((openStart - rect.top) / Math.max(1, openStart - openEnd), 0, 1)
         );
-        setLandingStyleProperty(
-          section.style,
-          '--home-ww3-atlas-angle',
-          `${(-46 + pageOpen * 11).toFixed(2)}deg`
-        );
-        setLandingStyleProperty(
-          section.style,
-          '--home-ww3-timeline-angle',
-          `${(-42 + pageOpen * 12).toFixed(2)}deg`
-        );
-        setLandingStyleProperty(
-          section.style,
-          '--home-ww3-glossary-angle',
-          `${(-38 + pageOpen * 13).toFixed(2)}deg`
-        );
+        const angles = [-46 + pageOpen * 11, -42 + pageOpen * 12, -38 + pageOpen * 13];
+        sheets.forEach(({ style, property }, i) => {
+          setLandingStyleProperty(style, property, angles[i].toFixed(2) + 'deg');
+        });
       }
     });
 
@@ -1151,17 +1210,7 @@
       const availableHeight = Math.max(1, Math.min(rect.height, viewportHeight - 88));
       const visibleRatio = clamp(visibleHeight / availableHeight, 0, 1);
       const focus = smoothstep(clamp((visibleRatio - 0.38) / 0.52, 0, 1));
-      setLandingStyleProperty(section.style, '--home-subsite-focus', focus.toFixed(4));
-      setLandingStyleProperty(
-        section.style,
-        '--home-subsite-dim',
-        (0.62 * (1 - focus)).toFixed(4)
-      );
-      setLandingStyleProperty(
-        section.style,
-        '--home-subsite-brightness',
-        mix(0.58, 1, focus).toFixed(4)
-      );
+      updateSubsite(section, focus, 0.62 * (1 - focus), mix(0.58, 1, focus));
     });
 
     drawWnpxCamo(wnpxCamoRect);
@@ -1176,6 +1225,7 @@
 
   const syncLandingMode = () => {
     stopCarousel();
+    configureLandingEffects();
     mobileLandingSectionsPrimed = false;
     mobileActiveGriffonSurfaces.clear();
     if (scrollFrame !== undefined) {
@@ -1185,6 +1235,8 @@
     lastScrollTop = window.scrollY;
 
     if (desktop.matches) {
+      griffon.style.removeProperty('translate');
+      griffon.style.removeProperty('scale');
       setMobileMenuOpen(false);
       document.body.classList.remove('is-home-mobile-header-compact');
       setCarousel(carouselIndex, { restart: false });
@@ -1199,31 +1251,20 @@
         headerNav.toggleAttribute('inert', !mobileMenuOpen);
         headerNav.setAttribute('aria-hidden', String(!mobileMenuOpen));
       }
-      rootStyle.removeProperty('--home-hero-height');
-      rootStyle.removeProperty('--home-brand-scale');
-      rootStyle.removeProperty('--home-brand-top');
-      rootStyle.removeProperty('--home-brand-left');
-      rootStyle.removeProperty('--home-fan-label-scale');
+      previousHeader = undefined;
+      brand.style.removeProperty('height');
+      headerSurface.style.removeProperty('height');
+      lockup.style.removeProperty('--home-brand-left');
+      lockup.style.removeProperty('top');
+      lockup.style.removeProperty('transform');
+      fanLabel.style.removeProperty('margin-top');
+      fanLabel.style.removeProperty('transform');
       griffon.removeAttribute('style');
       griffonLayers.forEach(({ layer }) => {
         layer.style.removeProperty('clip-path');
         layer.style.removeProperty('opacity');
       });
       dockLayer.style.removeProperty('opacity');
-      parallaxSections.forEach((section) => {
-        section.style.removeProperty('--home-parallax-near');
-        section.style.removeProperty('--home-parallax-mid');
-        section.style.removeProperty('--home-parallax-far');
-        section.style.removeProperty('--home-parallax-back');
-        section.style.removeProperty('--home-ww3-atlas-angle');
-        section.style.removeProperty('--home-ww3-timeline-angle');
-        section.style.removeProperty('--home-ww3-glossary-angle');
-      });
-      subsiteSections.forEach((section) => {
-        section.style.removeProperty('--home-subsite-focus');
-        section.style.removeProperty('--home-subsite-dim');
-        section.style.removeProperty('--home-subsite-brightness');
-      });
       dockProgress = 0;
       dockHoldStarted = 0;
       dockMotionStarted = 0;

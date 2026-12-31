@@ -1841,3 +1841,92 @@
     background-image: url("/img_home/ww3-panel-light-desktop.svg?v=20260925-3");
   }
 }
+
+/* Local scroll effects. Only the overlays need an explicit inheritance step. */
+@property --home-subsite-focus {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --home-subsite-brightness {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --home-subsite-dim {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --home-art-back {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --home-ww3-atlas-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -35deg;
+}
+
+@property --home-ww3-timeline-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -30deg;
+}
+
+@property --home-ww3-glossary-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -25deg;
+}
+
+.home-page .home-link-band--subsite::after {
+  --home-subsite-dim: inherit;
+}
+
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .home-page .home-link-band--mu3 .home-ww3-sheet {
+    transition:
+      opacity 220ms linear,
+      transform 620ms var(--home-lp-ease),
+      translate 620ms var(--home-lp-ease);
+  }
+
+  .home-page .home-link-band--comrade .home-link-band__art {
+    filter:
+      brightness(calc(0.4 + var(--home-subsite-brightness, 1) * 0.6))
+      brightness(calc(0.22 + var(--home-subsite-focus, 1) * 0.78));
+  }
+
+  .home-page .home-comrade-screen {
+    filter: none;
+    transition: none;
+  }
+
+  @supports (translate: 0 1px) and (scale: 1) {
+    .home-page .home-ww3-stage::after,
+    .home-page .home-link-band--comrade::before {
+      --home-art-back: inherit;
+      --home-parallax-back: var(--home-art-back, 0px);
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .home-page .home-fixed-griffon {
+    transform-origin: 0 0;
+    -webkit-mask: url("/img_home/griffon.svg?v=20260725-1") center / contain no-repeat;
+    mask: url("/img_home/griffon.svg?v=20260725-1") center / contain no-repeat;
+  }
+
+  .home-page .home-fixed-griffon .home-griffon-layer {
+    -webkit-mask: none;
+    mask: none;
+    will-change: auto;
+  }
+}
