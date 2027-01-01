@@ -202,6 +202,8 @@
   let previousHeader;
   let carouselIndex = 0;
   let carouselTimer;
+  let carouselInView = !('IntersectionObserver' in window);
+  let carouselHovered = false;
   let carouselSwipeStart;
   let suppressCarouselClick = false;
   let suppressCarouselClickTimer;
@@ -548,19 +550,30 @@
 
   const startCarousel = () => {
     stopCarousel();
-    if (reducedMotion.matches) return;
+    if (
+      !carouselInView || document.hidden || reducedMotion.matches ||
+      carouselHovered || carouselSwipeStart || carousel?.contains(document.activeElement)
+    ) return;
     carouselTimer = window.setInterval(() => setCarousel(carouselIndex + 1, { restart: false }), 6800);
   };
 
   carouselViewport?.addEventListener('pointerdown', (event) => {
     if (desktop.matches || !event.isPrimary || event.button !== 0) return;
+    // Capturing on the viewport redirects narrow-window mouse clicks away from the link.
+    const captureTarget = event.target.closest('a[href]') || carouselViewport;
     carouselSwipeStart = {
+      captureTarget,
       pointerId: event.pointerId,
       x: event.clientX,
       y: event.clientY,
     };
-    carouselViewport.setPointerCapture(event.pointerId);
+    captureTarget.setPointerCapture(event.pointerId);
     stopCarousel();
+  });
+
+  carouselViewport?.addEventListener('dragstart', (event) => {
+    // A native link drag would cancel the pointer before the swipe can finish.
+    if (carouselSwipeStart) event.preventDefault();
   });
 
   carouselViewport?.addEventListener('pointerup', (event) => {
@@ -568,8 +581,8 @@
 
     const deltaX = event.clientX - carouselSwipeStart.x;
     const deltaY = event.clientY - carouselSwipeStart.y;
+    carouselSwipeStart.captureTarget.releasePointerCapture(event.pointerId);
     carouselSwipeStart = undefined;
-    carouselViewport.releasePointerCapture(event.pointerId);
 
     if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) {
       startCarousel();
@@ -610,10 +623,26 @@
   carouselDots.forEach((dot, index) => {
     dot.addEventListener('click', () => setCarousel(index));
   });
-  carousel?.addEventListener('pointerenter', stopCarousel);
-  carousel?.addEventListener('pointerleave', startCarousel);
+  if (carousel && 'IntersectionObserver' in window) {
+    // Start the reading interval when UPDATE comes into view, including short landscape screens.
+    const observer = new IntersectionObserver(([entry]) => {
+      carouselInView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      startCarousel();
+    }, { threshold: 0.25 });
+    observer.observe(carousel);
+  }
+  document.addEventListener('visibilitychange', startCarousel);
+  carousel?.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    carouselHovered = true;
+    stopCarousel();
+  });
+  carousel?.addEventListener('pointerleave', () => {
+    carouselHovered = false;
+    startCarousel();
+  });
   carousel?.addEventListener('focusin', stopCarousel);
-  carousel?.addEventListener('focusout', startCarousel);
+  carousel?.addEventListener('focusout', () => queueMicrotask(startCarousel));
   lastHeaderTab?.addEventListener('transitionend', (event) => {
     if (
       event.target === lastHeaderTab &&

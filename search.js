@@ -18,7 +18,7 @@
     || !resultNav || !resultNavSummary || !resultNavList
   ) return;
 
-  const INDEX_URL = "/search-index.json?v=20261230-1";
+  const INDEX_URL = "/search-index.json?v=20270101-4";
   const MAX_QUERY_LENGTH = 256;
   const MAX_QUERY_TERMS = 20;
   const MAX_ONE_CHARACTER_HITS = 100;
