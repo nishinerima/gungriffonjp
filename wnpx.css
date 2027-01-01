@@ -389,7 +389,8 @@
 }
 
 .wnpx-content {
-  width: min(100% - 2rem, 1040px);
+  --wnpx-content-max: 1040px;
+  width: min(100% - 2rem, var(--wnpx-content-max));
   margin: 2rem auto;
 }
 
@@ -461,9 +462,12 @@
   position: relative;
   container-name: wnpx-paper;
   container-type: inline-size;
-  width: calc(100% - clamp(0rem, 13vw, 10rem));
+  /* 紙面が最大幅に達した後も、左右の内余白と罫線を除いて2列分を確保する。 */
+  --paper-padding-max: 3.1rem;
+  --space-beside-paper: calc(var(--wnpx-content-max) - 36rem - 2 * var(--paper-padding-max) - 2px);
+  width: calc(100% - min(clamp(0rem, 13vw, 10rem), max(1rem, var(--space-beside-paper))));
   margin-left: clamp(0rem, 2.5vw, 1rem);
-  padding: clamp(1rem, 4vw, 3.1rem);
+  padding: clamp(1rem, 4vw, var(--paper-padding-max));
   padding-bottom: 3.25rem;
   border: 1px solid rgb(64 41 0 / 25%);
   background: rgb(255 255 255 / 90%);
@@ -1073,6 +1077,12 @@ html:has(.px-reader[open]) {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+@container wnpx-paper (width < 36rem) {
+  .wnpx-product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   .wnpx-table-wrap {
     overflow: visible;
@@ -1119,7 +1129,6 @@ html:has(.px-reader[open]) {
     border: 1px solid rgb(64 41 0 / 45%);
     background: var(--wnpx-cream);
   }
-
 }
 
 @media (min-width: 761px) and (max-width: 940px) {
@@ -1150,9 +1159,13 @@ html:has(.px-reader[open]) {
 
 }
 
-@media (max-width: 680px) {
-  .wnpx-product-grid {
-    grid-template-columns: 1fr;
+@container wnpx-paper (width < 30rem) {
+  .wnpx-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wnpx-photo > a {
+    justify-self: center;
   }
 }
 
