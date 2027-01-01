@@ -57,6 +57,32 @@
   transform: translateY(-50%);
 }
 
+.home-page .home-newyear__seal {
+  position: absolute;
+  /* Anchor to the final R within the centered landscape artwork. */
+  top: 51%;
+  left: calc(50% + var(--newyear-height) * 0.05);
+  width: calc(var(--newyear-height) * 0.081);
+  color: #b82d28;
+  transform: translateY(-50%) rotate(-6deg);
+  pointer-events: none;
+}
+
+.home-newyear__seal svg {
+  display: block;
+  width: 100%;
+}
+
+.home-newyear__version {
+  position: absolute;
+  top: 105%;
+  right: 0;
+  color: #8c201e;
+  font: 700 max(10.5px, var(--newyear-height) * 0.0175) / 1.1 "M PLUS 1", sans-serif;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
 @media (max-width: 539px) {
   .home-page .home-newyear {
     --newyear-arrow-x: 50%;
@@ -66,6 +92,17 @@
   .home-page .home-newyear img {
     height: auto;
     aspect-ratio: 390 / 444;
+  }
+
+  .home-page .home-newyear__seal {
+    top: 18.3%;
+    left: 79.5%;
+    width: 15.2%;
+  }
+
+  .home-newyear__version {
+    color: #fff;
+    font-size: max(10.5px, 3.2vw);
   }
 
   .home-page .home-newyear::after {
